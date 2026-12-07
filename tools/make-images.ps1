@@ -22,12 +22,12 @@ function Get-HtmlColor([string]$hex) {
   return [System.Drawing.ColorTranslator]::FromHtml($hex)
 }
 
-$bg      = Get-HtmlColor '#0f172a'
-$accent  = Get-HtmlColor '#38bdf8'
-$accent2 = Get-HtmlColor '#22c55e'
-$text    = Get-HtmlColor '#e2e8f0'
-$muted   = Get-HtmlColor '#94a3b8'
-$border  = Get-HtmlColor '#334155'
+$bg      = Get-HtmlColor '#eef1f4'
+$accent  = Get-HtmlColor '#0284c7'
+$accent2 = Get-HtmlColor '#16a34a'
+$text    = Get-HtmlColor '#1f2937'
+$muted   = Get-HtmlColor '#5b6472'
+$border  = Get-HtmlColor '#d5dbe2'
 
 # ----------------------------------------------------------------- og-image
 $w = 1200
@@ -70,7 +70,7 @@ $accBrush   = New-Object System.Drawing.SolidBrush($accent)
 $acc2Brush  = New-Object System.Drawing.SolidBrush($accent2)
 
 $g.DrawString($titleText, $titleFont, $textBrush, 132, 150)
-$g.DrawString('20+ лет опыта · Официальный партнёр 1С', $subFont, $mutedBrush, 132, 246)
+$g.DrawString('10+ лет опыта · Официальный партнёр 1С', $subFont, $mutedBrush, 132, 246)
 $g.DrawString('Доработка · Поддержка · Интеграции · Автоматизация', $smallFont, $mutedBrush, 132, 306)
 $g.DrawString('2 500 ₽ / час', $priceFont, $acc2Brush, 132, 384)
 
@@ -100,8 +100,9 @@ $roundPath.AddArc($rect.Right - $radius, $rect.Bottom - $radius, $radius, $radiu
 $roundPath.AddArc($rect.X, $rect.Bottom - $radius, $radius, $radius, 90, 90)
 $roundPath.CloseFigure()
 
-$fillBrush = New-Object System.Drawing.SolidBrush($bg)
-$strokePen = New-Object System.Drawing.Pen($accent, 8)
+$fillBrush = New-Object System.Drawing.SolidBrush($accent)
+$strokePen = New-Object System.Drawing.Pen((Get-HtmlColor '#0369a1'), 8)
+$whiteBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
 $fg.FillPath($fillBrush, $roundPath)
 $fg.DrawPath($strokePen, $roundPath)
 
@@ -110,7 +111,7 @@ $centered   = New-Object System.Drawing.StringFormat
 $centered.Alignment     = [System.Drawing.StringAlignment]::Center
 $centered.LineAlignment = [System.Drawing.StringAlignment]::Center
 $box = New-Object System.Drawing.RectangleF(0, 0, $size, $size)
-$fg.DrawString('В', $letterFont, $accBrush, $box, $centered)
+$fg.DrawString('В', $letterFont, $whiteBrush, $box, $centered)
 
 $favPath = Join-Path $imgDir 'favicon.png'
 $fav.Save($favPath, [System.Drawing.Imaging.ImageFormat]::Png)
@@ -119,7 +120,7 @@ $fav.Save($favPath, [System.Drawing.Imaging.ImageFormat]::Png)
 $fg.Dispose(); $fav.Dispose(); $centered.Dispose(); $letterFont.Dispose()
 $fillBrush.Dispose(); $strokePen.Dispose(); $roundPath.Dispose()
 $linePen.Dispose(); $titleFont.Dispose(); $subFont.Dispose(); $priceFont.Dispose(); $smallFont.Dispose()
-$textBrush.Dispose(); $mutedBrush.Dispose(); $accBrush.Dispose(); $acc2Brush.Dispose(); $barBrush.Dispose()
+$textBrush.Dispose(); $mutedBrush.Dispose(); $accBrush.Dispose(); $acc2Brush.Dispose(); $barBrush.Dispose(); $whiteBrush.Dispose()
 $glow.Dispose(); $glowPath.Dispose(); $g.Dispose(); $bmp.Dispose()
 
 Write-Output 'Сгенерировано:'
