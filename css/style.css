@@ -32,6 +32,13 @@ img{max-width:100%;}
 .nav-cta{padding:10px 20px;border-radius:8px;background:var(--accent);color:#ffffff;font-weight:600;text-decoration:none;font-size:14px;white-space:nowrap;}
 .nav-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:16px;line-height:1;}
 
+/* ---------- Верхняя плашка с крупным телефоном ---------- */
+.topbar{background:var(--accent);color:#ffffff;}
+.topbar-inner{display:flex;align-items:baseline;justify-content:center;gap:18px;flex-wrap:wrap;padding:14px 0;}
+.topbar-phone{font-size:clamp(26px,4.5vw,40px);font-weight:800;color:#ffffff;text-decoration:none;white-space:nowrap;}
+.topbar-phone:hover{text-decoration:underline;}
+.topbar-note{font-size:15px;color:rgba(255,255,255,.85);}
+
 /* ---------- Кнопки ---------- */
 .btn{display:inline-block;padding:16px 38px;border-radius:10px;background:var(--accent);color:#ffffff;font-weight:700;text-decoration:none;font-size:17px;transition:.2s;}
 .btn:hover{background:#0369a1;transform:translateY(-2px);}
