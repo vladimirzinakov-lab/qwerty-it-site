@@ -50,6 +50,8 @@ if (Test-Path -LiteralPath $cssPath) {
 $pageIds = @{}
 $pagesHtml = @{}
 foreach ($file in $htmlFiles) {
+  # файлы подтверждения прав поисковых консолей не являются страницами сайта
+  if ($file.Name -match '^(yandex_[0-9a-f]+|google[0-9a-f]+)\.html$') { continue }
   $content = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8
   $pagesHtml[$file.Name] = $content
   $ids = @()
@@ -59,6 +61,8 @@ foreach ($file in $htmlFiles) {
 
 foreach ($file in $htmlFiles) {
   $name = $file.Name
+  # пропускаем файлы подтверждения вебмастеров: у них нет навигации и мета-robots как у страниц
+  if ($file.Name -match '^(yandex_[0-9a-f]+|google[0-9a-f]+)\.html$') { Add-Ok "$name — файл подтверждения консоли, пропущен"; continue }
   $content = $pagesHtml[$name]
   # комментарии не считаем разметкой: в них лежат примеры замены фото
   $stripped = [regex]::Replace($content, '<!--.*?-->', '', [System.Text.RegularExpressions.RegexOptions]::Singleline)
