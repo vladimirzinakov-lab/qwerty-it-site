@@ -265,5 +265,3 @@ footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px;border
 .notfound h1{font-size:clamp(22px,4vw,32px);margin:10px 0 14px;}
 .notfound p{color:var(--muted);max-width:520px;margin:0 auto 30px;font-size:17px;}
 
-
-.notfound p{color:var(--muted);max-width:520px;margin:0 auto 30px;font-size:17px;}
