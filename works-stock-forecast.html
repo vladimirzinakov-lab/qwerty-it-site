@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Коэффициент остатка + прогноз закупок — обработка для 1С:КА 2 | qwerty-it.ru</title>
+<meta name="description" content="Внешняя обработка для 1С:Комплексная автоматизация 2: считает остаток, товары в пути, средние продажи, дату «хватит до» и количество к заказу. ИИ даёт категорию и комментарий по-русски, готовый Excel уходит письмом. Можно скачать пример отчёта и инструкцию.">
+<meta name="keywords" content="прогноз закупок 1С, коэффициент остатка, анализ остатков, обработка для закупщика, ИИ в 1С, отчёт Excel из 1С, 1С Комплексная автоматизация">
+<meta name="author" content="Владимир">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://qwerty-it.ru/works-stock-forecast.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Коэффициент остатка + прогноз закупок — обработка для 1С:КА 2">
+<meta property="og:description" content="Что заказывать, что подождёт, где завис запас: остатки, товары в пути, средние продажи и оценка ИИ по каждой позиции. Готовый Excel — на почту закупщику.">
+<meta property="og:url" content="https://qwerty-it.ru/works-stock-forecast.html">
+<meta property="og:image" content="https://qwerty-it.ru/img/work-053-4-report.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="590">
+<meta property="og:image:alt" content="Пример отчёта «Коэффициент остатка + прогноз закупок» на вымышленных данных">
+<meta property="og:site_name" content="Владимир — 1С программист">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Коэффициент остатка + прогноз закупок для 1С">
+<meta name="twitter:description" content="Остатки, товары в пути, средние продажи и ИИ-комментарии по каждой позиции. Excel на почту закупщику.">
+<meta name="twitter:image" content="https://qwerty-it.ru/img/work-053-4-report.png">
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' font-family='Segoe UI,sans-serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle' dominant-baseline='middle'%3EВ%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta name="theme-color" content="#eef1f4">
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Коэффициент остатка + прогноз закупок",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "1С:Комплексная автоматизация 2, платформа 8.3",
+  "description": "Внешняя обработка для 1С: считает остатки, товары в пути, средние продажи, коэффициент запаса, дату исчерпания и количество к заказу; ИИ добавляет категорию и комментарий; отчёт Excel отправляется письмом.",
+  "url": "https://qwerty-it.ru/works-stock-forecast.html",
+  "softwareVersion": "0.1.0.2",
+  "author": {"@type": "Person", "name": "Владимир", "url": "https://qwerty-it.ru/"},
+  "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "2500", "description": "Разработка и сопровождение — 2 500 ₽/час"}
+}
+</script>
+</head>
+<body class="page-home">
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a href="tel:+79165609049" class="topbar-phone">📞 +7 (916) 560-90-49</a>
+      <span class="topbar-note">Звоните или пишите в мессенджер — на связи</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Основная навигация">
+      <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true">В</span> Владимир · 1С</a>
+      <button class="nav-toggle" type="button" aria-label="Меню" aria-controls="primary-nav" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="ai-agents.html">AI-агент</a></li>
+        <li><a href="index.html#services">Услуги</a></li>
+        <li><a href="works.html">Мои разработки</a></li>
+        <li><a href="index.html#cases">Кейсы</a></li>
+        <li><a href="index.html#about">Почему я</a></li>
+        <li><a href="index.html#steps">Как работаю</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li>
+      </ul>
+      <a href="index.html#contacts" class="nav-cta">Обсудить задачу</a>
+    </nav>
+  </header>
+
+  <header class="team-hero">
+    <div class="container">
+      <h1>Коэффициент остатка <span>+ прогноз закупок</span></h1>
+      <p>Внешняя обработка для 1С:Комплексная автоматизация 2: смотрит всю номенклатуру и показывает, что заказывать сейчас, что подождёт, а где запас «завис». ИИ объясняет каждую позицию словами — цифры при этом считает 1С.</p>
+      <div class="tags" style="justify-content:center">
+        <span class="tag">1С:КА 2</span>
+        <span class="tag">Внешняя обработка</span>
+        <span class="tag">Анализ ИИ</span>
+        <span class="tag">Excel + письмо</span>
+        <span class="tag">Версия 0.1.0.2</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="problem">
+    <div class="container">
+      <h2>Почему это вообще проблема</h2>
+      <p class="section-sub">Остатки смотрят глазами по всей таблице — 1 700 позиций и не понять, где реально горит.</p>
+      <div class="split reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">😵</div>
+          <h3>Как обычно</h3>
+          <p>Выгрузка остатков в Excel, отдельно — продажи, отдельно — заказы поставщикам. В голове надо сложить три таблицы и вспомнить, что уже едет и когда придёт. В итоге смотрят «на глаз» и заказывают то, что заметили.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🎯</div>
+          <h3>С отчётом</h3>
+          <p>Одна таблица, где уже посчитано: остаток, товары в пути, средние продажи, коэффициент запаса, дата «хватит до» и количество к заказу. В отчёт попадают только позиции, требующие решения, — от 100 до 250 строк вместо 1 700.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section-alt">
+    <div class="container">
+      <h2>Как это работает</h2>
+      <p class="section-sub">Пять шагов — от данных в 1С до письма закупщику. Ничего не нужно выгружать и склеивать вручную.</p>
+      <div class="shots reveal">
+        <figure class="shot">
+          <img src="img/work-053-4-pipeline.png" width="1200" height="430" alt="Схема работы обработки: данные 1С, расчёт показателей, анализ ИИ, отчёт Excel, письмо закупщику" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Данные → расчёт → ИИ → Excel → письмо: весь цикл выполняется одной обработкой</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Данные из вашей базы:</strong> свободные остатки по складам из настроек, продажи по месяцам, товары в пути по заказам поставщикам и ближайшие даты поступления.</li>
+        <li><strong>Расчёт в 1С:</strong> средние продажи в месяц, коэффициент остатка, коэффициент заказов, дата «хватит до» и количество к заказу с учётом срока поставки и страхового запаса.</li>
+        <li><strong>Отбор:</strong> в отчёт попадают только позиции, где нужен заказ или контроль. «Норма» остаётся в базе и не мешает.</li>
+        <li><strong>Анализ ИИ:</strong> модель получает уже посчитанные строки, возвращает категорию и один-два предложения по-русски. Сеть недоступна — отчёт всё равно формируется.</li>
+        <li><strong>Результат:</strong> файл Excel сохраняется на диск и уходит письмом. Можно поставить на расписание — тогда отчёт приходит сам.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="report">
+    <div class="container">
+      <h2>Что в отчёте</h2>
+      <p class="section-sub">23 колонки при глубине анализа 3 месяца, 26 — при шести. Ниже — фрагмент на вымышленных данных: структура и оформление настоящие.</p>
+      <div class="shots reveal">
+        <figure class="shot">
+          <img src="img/work-053-4-report.png" width="1200" height="600" alt="Пример отчёта: сводка ИИ, таблица с остатками, товарами в пути, средними продажами, датой «хватит до» и количеством к заказу" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Сводка ИИ наверху, подсветка строк по приоритету, итог к заказу по отобранным позициям</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Остаток и в пути:</strong> свободный остаток по складам и количество, которое уже едет, с ближайшей датой поступления.</li>
+        <li><strong>Средние продажи и коэффициенты:</strong> сколько продаётся в месяц и на сколько месяцев хватит запаса — отдельно без заказов и вместе с ними.</li>
+        <li><strong>«Хватит до» и «к заказу»:</strong> дата, когда закончится запас, и рекомендованное количество с учётом срока поставки и страхового запаса.</li>
+        <li><strong>Оценка ИИ:</strong> категория (дефицит, на грани, норма, затоваривание, неликвид) и короткий комментарий, почему так.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ai" class="section-alt">
+    <div class="container">
+      <h2>1С считает — ИИ объясняет</h2>
+      <p class="section-sub">Правило простое: модель не пересчитывает числа. Она получает готовые строки и объясняет, что с позицией.</p>
+      <div class="split reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🧮</div>
+          <h3>Считает 1С</h3>
+          <p>Остатки, продажи по месяцам, товары в пути, средние продажи, коэффициенты запаса и заказов, дата «хватит до», количество к заказу. Всё — детерминированно, по формулам, одинаково при каждом запуске.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">💬</div>
+          <h3>Объясняет ИИ</h3>
+          <p>Категория и одно-два предложения по-русски: «остатка на 3 недели, 30 шт. придут 20.01.2027, заказ под контролем». Комментарии читаются глазами, без разбора цифр.</p>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:28px">
+        <strong>Категории ИИ:</strong> дефицит · на грани · норма · затоваривание · неликвид.
+        Категория — подсказка для приоритизации, решение о закупке остаётся за менеджером.
+        Если модель недоступна, отчёт формируется с комментариями по правилам — работа не прерывается.
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="container">
+      <h2>Цифры реального прогона</h2>
+      <p class="section-sub">Проверено на боевой базе: глубина анализа 6 месяцев, около 250 позиций в отчёте.</p>
+      <div class="stats four reveal">
+        <div class="stat"><div class="num">1 724</div><div class="lbl">позиции в отборе</div></div>
+        <div class="stat"><div class="num">248</div><div class="lbl">требуют внимания</div></div>
+        <div class="stat"><div class="num">5</div><div class="lbl">запросов к ИИ (пакеты)</div></div>
+        <div class="stat"><div class="num">3:47</div><div class="lbl">полный цикл, минуты</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits" class="section-alt">
+    <div class="container">
+      <h2>Честно об ограничениях</h2>
+      <p class="section-sub">Чтобы не ждать от отчёта лишнего.</p>
+      <ul class="ticks reveal">
+        <li><strong>Неполный месяц:</strong> средние продажи считаются делением на число месяцев периода — последний месяц может быть неполным, поэтому средние и «к заказу» немного занижены.</li>
+        <li><strong>MOQ и упаковка:</strong> минимальная партия и кратность не учитываются — количество к заказу расчётное, его корректирует закупщик.</li>
+        <li><strong>Сезонность и акции:</strong> разовые всплески продаж не «сглаживаются» — по позициям с акциями стоит смотреть руками.</li>
+        <li><strong>ИИ — рекомендация:</strong> категория и комментарий помогают приоритизировать, но не заменяют решение менеджера.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="container">
+      <h2>Скачать пример и инструкцию</h2>
+      <p class="section-sub">Пример отчёта обезличен: артикулы заменены на АРТ-001…, бренды — на «Бренд 1/2», структура и оформление настоящие.</p>
+      <div class="downloads reveal">
+        <a class="download" href="files/stock-forecast-example.xlsx" download>
+          <b>Пример отчёта</b>
+          <span>Excel, 268 строк × 26 колонок</span>
+        </a>
+        <a class="download" href="files/stock-forecast-guide.xlsx" download>
+          <b>Инструкция</b>
+          <span>10 листов: запуск, настройки, колонки, ошибки</span>
+        </a>
+      </div>
+      <div class="callout" style="margin-top:28px">
+        <strong>Как читать пример:</strong> обратите внимание на сводку ИИ вверху файла и подсветку строк —
+        красные требуют заказа, жёлтые — контроля, зелёные — «норма». Итог «к заказу» считается по отобранным позициям.
+      </div>
+    </div>
+  </section>
+
+  <section id="try" class="section-alt">
+    <div class="container">
+      <h2>Как попробовать</h2>
+      <div class="steps reveal">
+        <div class="step"><h3>Копия базы</h3><p>Нужна копия базы или доступ на пару часов: разработка ставится внешним файлом, конфигурацию не меняет.</p></div>
+        <div class="step"><h3>Настройка</h3><p>Склады, группы номенклатуры, глубина анализа, пороги, получатели рассылки — всё в настройках, без правки кода.</p></div>
+        <div class="step"><h3>Прогон на ваших данных</h3><p>Показываю отчёт на вашей номенклатуре и разбираю результат: где заказывать, где ждать, что настроить.</p></div>
+      </div>
+      <div class="ai-cta reveal">
+        <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="btn">Обсудить внедрение</a>
+        <a href="works.html" class="btn btn-secondary">Все разработки</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Владимир — 1С-программист. Официальный партнёр 1С. Аутсорсинг и разработка на 1С. Стоимость часа — 2 500 ₽.
+    </div>
+  </footer>
+
+  <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="sticky-tg" aria-label="Написать в Telegram">✈️</a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+

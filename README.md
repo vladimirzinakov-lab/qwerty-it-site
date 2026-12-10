@@ -10,18 +10,26 @@
 ```
 index.html        главная: AI-агент для 1С, услуги, кейсы, «почему я», шаги, FAQ, отзывы, контакты
 ai-agents.html    «Школа AI-агентов для 1С»: навыки агента, пример работы, обучение, конфигурации
+works.html        «Мои разработки»: принципы, карточки разработок, кому полезно, контакты
+works-stock-forecast.html  разработка «Коэффициент остатка + прогноз закупок»: как работает, отчёт,
+                  цифры прогона, ограничения, скачивание примера и инструкции
 team.html         «Команда под проект» (пирамида ролей, индексируется)
 404.html          страница «не найдено» (абсолютные пути, работает на любом URL)
 css/style.css     общие стили для всех страниц
 js/main.js        год в подвале, мобильное меню, появление блоков при скролле
 img/              аватары ролей (512x512), og-image.jpg (1200x630), favicon.png (192x192),
-                  chatbot-max.png / chatbot-max-case.png — скриншоты работы AI-агента в MAX
+                  chatbot-max.png / chatbot-max-case.png — скриншоты работы AI-агента в MAX,
+                  work-053-4-pipeline.png / work-053-4-report.png — иллюстрации страницы разработки
+files/            файлы для скачивания: stock-forecast-example.xlsx (обезличенный пример отчёта),
+                  stock-forecast-guide.xlsx (инструкция, 10 листов)
 tools/make-images.ps1  генератор og-image.jpg и favicon.png
+tools/make-work-images.ps1  схема работы обработки 053-4 (img/work-053-4-pipeline.png)
+tools/make-report-mock.ps1  макет отчёта на вымышленных данных (img/work-053-4-report.png)
 tools/make-avatars.ps1 нарезка квадратных аватаров ролей из исходных фото
 tools/check.ps1        проверка ссылок, классов и служебных файлов
 tools/serve.js         локальный статический сервер без зависимостей
 robots.txt        индексация + директива Sitemap
-sitemap.xml       карта сайта (главная + team.html)
+sitemap.xml       карта сайта (главная, ai-agents.html, works.html, works-stock-forecast.html, team.html)
 CNAME             домен для GitHub Pages
 ```
 
