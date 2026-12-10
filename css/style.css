@@ -213,6 +213,7 @@ h2::after{content:'';display:block;width:60px;height:4px;background:var(--accent
 /* ---------- Страницы разработок ---------- */
 .case-more{margin-top:8px;font-weight:700;font-size:15px;color:var(--accent);text-decoration:none;}
 .case-more:hover{text-decoration:underline;}
+.case-more.secondary{font-size:14px;font-weight:600;color:var(--muted);}
 .shots{display:grid;grid-template-columns:1fr;gap:24px;}
 @media(min-width:980px){.shots.two{grid-template-columns:1fr 1fr;}}
 .shot{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;}

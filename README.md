@@ -34,6 +34,7 @@ tools/serve.js         локальный статический сервер б
 robots.txt        индексация + директива Sitemap
 sitemap.xml       карта сайта (главная, ai-agents.html, works.html, works-stock-forecast.html, team.html)
 CNAME             домен для GitHub Pages
+.nojekyll         отключает Jekyll: страницы отдаются как есть, без дублей URL без .html
 ```
 
 ## Локальный просмотр
