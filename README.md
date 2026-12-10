@@ -80,6 +80,7 @@ GitHub Pages, склеиваются `canonical`-ссылкой.
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\indexnow.ps1 -DryRun   # список URL без отправки
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\indexnow.ps1            # все URL из sitemap.xml
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\indexnow.ps1 -FromGit   # только .html из последнего коммита
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\indexnow.ps1 -FromGit -GitRange 'HEAD~3 HEAD'   # .html из трёх последних коммитов
 ```
 
 Ключ и его адрес — в `tools/indexnow.json`; одноимённый файл `<key>.txt` в корне сайта содержит

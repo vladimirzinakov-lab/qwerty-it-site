@@ -10,6 +10,7 @@
     powershell -NoProfile -ExecutionPolicy Bypass -File tools\indexnow.ps1
     powershell ... -File tools\indexnow.ps1 -DryRun                  # показать URL без отправки
     powershell ... -File tools\indexnow.ps1 -FromGit                 # только .html из последнего коммита
+    powershell ... -File tools\indexnow.ps1 -FromGit -GitRange 'HEAD~3 HEAD'   # .html из последних трёх коммитов
     powershell ... -File tools\indexnow.ps1 -Urls https://qwerty-it.ru/works.html
     powershell ... -File tools\indexnow.ps1 -Endpoint https://yandex.com/indexnow
 
@@ -19,6 +20,7 @@
 param(
   [string[]]$Urls,
   [switch]$FromGit,
+  [string]$GitRange = 'HEAD~1 HEAD',
   [switch]$DryRun,
   [switch]$Force,
   [string]$Endpoint
@@ -26,11 +28,16 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
+function Stop-WithError([string]$Message) {
+  Write-Host "Ошибка: $Message"
+  exit 1
+}
+
 $scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
 $root = if ((Split-Path -Leaf $scriptDir) -eq 'tools') { Split-Path -Parent $scriptDir } else { $scriptDir }
 
 $configPath = Join-Path $scriptDir 'indexnow.json'
-if (-not (Test-Path -LiteralPath $configPath)) { throw "нет конфигурации: $configPath" }
+if (-not (Test-Path -LiteralPath $configPath)) { Stop-WithError "нет конфигурации: $configPath" }
 $cfg = Get-Content -LiteralPath $configPath -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($Endpoint) { $cfg.endpoint = $Endpoint }
 
@@ -39,25 +46,32 @@ $siteUrl = "https://$($cfg.host)"
 # --- какие URL отправляем
 if (-not $Urls -or $Urls.Count -eq 0) {
   if ($FromGit) {
-    $changed = & git -C $root diff --name-only HEAD~1 HEAD 2>$null
+    $rangeArgs = $GitRange -split '\s+'
+    $changed = @()
+    try {
+      $changed = & git -C $root diff --name-only @rangeArgs 2>$null
+    } catch {
+      Stop-WithError "git не смог разобрать диапазон '$GitRange': $($_.Exception.Message)"
+    }
+    if ($LASTEXITCODE -ne 0) { Stop-WithError "неверный диапазон коммитов: $GitRange" }
     $Urls = @($changed | Where-Object { $_ -like '*.html' } | ForEach-Object {
       $path = $_.TrimStart('./')
       if ($path -eq 'index.html') { "$siteUrl/" } else { "$siteUrl/$path" }
     })
-    if (-not $Urls -or $Urls.Count -eq 0) { throw 'в последнем коммите нет изменённых .html' }
+    if (-not $Urls -or $Urls.Count -eq 0) { Stop-WithError 'в последнем коммите нет изменённых .html' }
   } else {
     $sitemapPath = Join-Path $root 'sitemap.xml'
-    if (-not (Test-Path -LiteralPath $sitemapPath)) { throw "нет sitemap: $sitemapPath" }
+    if (-not (Test-Path -LiteralPath $sitemapPath)) { Stop-WithError "нет sitemap: $sitemapPath" }
     $sitemap = [xml](Get-Content -LiteralPath $sitemapPath -Raw -Encoding UTF8)
     $Urls = @($sitemap.urlset.url | ForEach-Object { $_.loc })
   }
 }
 
 $Urls = @($Urls | Where-Object { $_ } | Select-Object -Unique)
-if ($Urls.Count -gt 10000) { throw "IndexNow принимает не более 10 000 URL за запрос (передано $($Urls.Count))" }
+if ($Urls.Count -gt 10000) { Stop-WithError "IndexNow принимает не более 10 000 URL за запрос (передано $($Urls.Count))" }
 
 $foreign = @($Urls | Where-Object { $_ -notlike "$siteUrl/*" })
-if ($foreign.Count -gt 0) { throw "URL вне домена $($cfg.host): $($foreign -join ', ')" }
+if ($foreign.Count -gt 0) { Stop-WithError "URL вне домена $($cfg.host): $($foreign -join ', ')" }
 
 Write-Host "IndexNow: $($Urls.Count) URL для домена $($cfg.host), endpoint $($cfg.endpoint)"
 $Urls | Select-Object -First 10 | ForEach-Object { Write-Host "  $_" }
@@ -73,11 +87,11 @@ try {
   $probe = Invoke-WebRequest -Uri $cfg.keyLocation -UseBasicParsing -TimeoutSec 30
   $keyBody = ($probe.Content).Trim()
 } catch {
-  throw "ключевой файл недоступен: $($cfg.keyLocation). Сначала опубликуйте сайт (git push), затем повторите."
+  Stop-WithError "ключевой файл недоступен: $($cfg.keyLocation). Сначала опубликуйте сайт (git push), затем повторите."
 }
 if ($keyBody -ne $cfg.key) {
   $msg = "содержимое $($cfg.keyLocation) не совпадает с ключом из indexnow.json"
-  if (-not $Force) { throw $msg } else { Write-Warning $msg }
+  if (-not $Force) { Stop-WithError $msg } else { Write-Warning $msg }
 }
 
 # --- отправка
