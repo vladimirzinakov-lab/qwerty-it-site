@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://qwerty-it.ru/works-stock-forecast.html">
 <meta property="og:image" content="https://qwerty-it.ru/img/work-053-4-report.png">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="590">
+<meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="Пример отчёта «Коэффициент остатка + прогноз закупок» на вымышленных данных">
 <meta property="og:site_name" content="Владимир — 1С программист">
 
@@ -120,6 +120,17 @@
           <figcaption class="shot-cap">Данные → расчёт → ИИ → Excel → письмо: весь цикл выполняется одной обработкой</figcaption>
         </figure>
       </div>
+      <div class="shots reveal" style="margin-top:28px">
+        <figure class="shot">
+          <img src="img/work-053-4-form.png" width="1239" height="411" alt="Форма обработки: поле ключа API, кнопки «Сформировать», «Сформировать и отправить», «Тест доступности ИИ» и блок с итогом анализа ИИ" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Форма обработки: ключ API, запуск с отправкой и проверка доступности ИИ</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/work-053-4-window.png" width="1151" height="655" alt="Результат в 1С: период продаж, пороги отбора, итог анализа ИИ и начало таблицы отчёта" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Результат в 1С: период, пороги отбора, ИИ-итог и строки отчёта</figcaption>
+        </figure>
+      </div>
+
       <ul class="ticks reveal" style="margin-top:28px">
         <li><strong>Данные из вашей базы:</strong> свободные остатки по складам из настроек, продажи по месяцам, товары в пути по заказам поставщикам и ближайшие даты поступления.</li>
         <li><strong>Расчёт в 1С:</strong> средние продажи в месяц, коэффициент остатка, коэффициент заказов, дата «хватит до» и количество к заказу с учётом срока поставки и страхового запаса.</li>
@@ -133,11 +144,11 @@
   <section id="report">
     <div class="container">
       <h2>Что в отчёте</h2>
-      <p class="section-sub">23 колонки при глубине анализа 3 месяца, 26 — при шести. Ниже — фрагмент на вымышленных данных: структура и оформление настоящие.</p>
+      <p class="section-sub">23 колонки при глубине анализа 3 месяца, 26 — при шести. Ниже — реальный файл с тестовой базы: структура, подсветка и сводка ИИ как есть.</p>
       <div class="shots reveal">
         <figure class="shot">
-          <img src="img/work-053-4-report.png" width="1200" height="600" alt="Пример отчёта: сводка ИИ, таблица с остатками, товарами в пути, средними продажами, датой «хватит до» и количеством к заказу" loading="lazy" decoding="async">
-          <figcaption class="shot-cap">Сводка ИИ наверху, подсветка строк по приоритету, итог к заказу по отобранным позициям</figcaption>
+          <img src="img/work-053-4-report-real.jpg" width="1800" height="664" alt="Общий вид отчёта Excel: заголовок с периодом и порогами, сводка анализа ИИ, таблица с остатками, товарами в пути, средними продажами и рекомендациями" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Реальный файл с тестовой базы: сводка ИИ сверху, 26 колонок, подсветка строк по приоритету</figcaption>
         </figure>
       </div>
       <ul class="ticks reveal" style="margin-top:28px">
@@ -146,6 +157,13 @@
         <li><strong>«Хватит до» и «к заказу»:</strong> дата, когда закончится запас, и рекомендованное количество с учётом срока поставки и страхового запаса.</li>
         <li><strong>Оценка ИИ:</strong> категория (дефицит, на грани, норма, затоваривание, неликвид) и короткий комментарий, почему так.</li>
       </ul>
+
+      <div class="shots reveal" style="margin-top:28px">
+        <figure class="shot">
+          <img src="img/work-053-4-email.jpg" width="1100" height="857" alt="Письмо закупщику: тема с датой, вложенный файл Excel, сводка анализа ИИ и список «что заказывать в первую очередь»" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Так отчёт приходит закупщику: сводка ИИ текстом в теле письма и файл Excel во вложении</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
