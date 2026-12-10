@@ -28,9 +28,12 @@ tools/make-images.ps1  генератор og-image.jpg и favicon.png
 tools/make-work-images.ps1  схема работы обработки 053-4 (img/work-053-4-pipeline.png)
 tools/make-report-mock.ps1  макет отчёта на вымышленных данных (img/work-053-4-report.png)
 tools/prepare-shots.ps1 подготовка скриншотов обработки 053-4 из папки со скринами в img/
+tools/indexnow.ps1    отправка URL в IndexNow (Яндекс, Bing, Seznam, Naver)
+tools/indexnow.json   host, ключ IndexNow, keyLocation, endpoint
 tools/make-avatars.ps1 нарезка квадратных аватаров ролей из исходных фото
 tools/check.ps1        проверка ссылок, классов и служебных файлов
 tools/serve.js         локальный статический сервер без зависимостей
+<key>.txt          файл подтверждения IndexNow: содержит ключ, лежит в корне сайта
 robots.txt        индексация + директива Sitemap
 sitemap.xml       карта сайта (главная, ai-agents.html, works.html, works-stock-forecast.html, team.html)
 CNAME             домен для GitHub Pages
@@ -62,6 +65,30 @@ powershell -NoProfile -Command "Get-Content -LiteralPath tools\check.ps1 -Raw -E
 3. Файл `CNAME` уже содержит `qwerty-it.ru` — домен подхватится автоматически.
 4. У регистратора DNS: `A`-записи на IP GitHub Pages (`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`) и `CNAME` для `www` → `vladimirzinakov-lab.github.io`.
 5. **Enforce HTTPS** уже включён: `http://qwerty-it.ru` редиректит на `https://` (проверено).
+
+## Индексация и IndexNow
+
+Что настроено на сайте: `robots.txt` разрешает обход и указывает `sitemap.xml`; на каждой странице
+`<meta name="robots" content="index, follow">` и абсолютный `canonical`; `404.html` закрыт
+`noindex`; `http://` и `www` редиректят на `https://qwerty-it.ru`; URL без `.html`, которые отдаёт
+GitHub Pages, склеиваются `canonical`-ссылкой.
+
+Чтобы Яндекс и Bing быстрее узнавали об изменениях, после публикации отправьте URL в IndexNow —
+один запрос уходит сразу в Яндекс, Bing, Seznam и Naver:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\indexnow.ps1 -DryRun   # список URL без отправки
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\indexnow.ps1            # все URL из sitemap.xml
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\indexnow.ps1 -FromGit   # только .html из последнего коммита
+```
+
+Ключ и его адрес — в `tools/indexnow.json`; одноимённый файл `<key>.txt` в корне сайта содержит
+этот ключ (поисковик проверяет его перед приёмом). Скрипт сам проверяет доступность ключа и
+завершается с кодом 1, если файл ещё не опубликован. Ответы: `200`/`202` — принято, `403` — ключ
+не найден, `422` — URL не принадлежат домену, `429` — слишком часто.
+
+Переобход отдельных страниц по-прежнему можно запросить вручную: Яндекс.Вебмастер →
+«Переобход страниц», Google Search Console → «Проверка URL → Запросить индексирование».
 
 ## Перегенерация картинок
 
