@@ -27,6 +27,8 @@ works-debt-report.html        разработка «Задолженность 
                   расчётов, просрочка и график погашения, персональные письма менеджерам
 works-xl-commissioner-report.html  разработка «Загрузка XL Отчет комиссионера»: чтение Excel,
                   сопоставление с заказами и реализациями, наборы, возвраты, документ комиссионера
+works-stock-trap.html         разработка «Ловушка: наличие товара у поставщиков»: строки планов
+                  закупок, прайсы поставщиков, требуемое количество, письма по триггерам
 team.html         «Команда под проект» (пирамида ролей, индексируется)
 404.html          страница «не найдено» (абсолютные пути, работает на любом URL)
 css/style.css     общие стили для всех страниц
@@ -46,7 +48,8 @@ img/              аватары ролей (512x512), og-image.jpg (1200x630), 
                   work-078-form.png / work-078-pipeline.png — форма и схема работы обработки 078,
                   work-053-01-report.png / work-053-01-pipeline.png — отчёт и схема работы обработки 053-01,
                   work-034-07-source.png / work-034-07-load.png / work-034-07-final.jpg /
-                  work-034-07-pipeline.png — вкладки и схема работы обработки 034-07
+                  work-034-07-pipeline.png — вкладки и схема работы обработки 034-07,
+                  work-58-form.jpg / work-58-pipeline.png — форма и схема работы обработки 58 «Ловушка»
 files/            файлы для скачивания: stock-forecast-example.xlsx (обезличенный пример отчёта),
                   stock-forecast-guide.xlsx (инструкция, 10 листов)
 tools/make-images.ps1  генератор og-image.jpg и favicon.png
@@ -67,6 +70,8 @@ tools/prepare-shots-053-01.ps1 скриншот отчёта обработки 
 tools/make-work-053-01.ps1     схема работы обработки 053-01 (img/work-053-01-pipeline.png)
 tools/prepare-shots-034-07.ps1 скриншоты вкладок обработки 034-07 («Загрузка XL Отчет комиссионера»)
 tools/make-work-034-07.ps1     схема работы обработки 034-07 (img/work-034-07-pipeline.png)
+tools/prepare-shots-58.ps1     скриншот формы обработки 58 «Ловушка»
+tools/make-work-58.ps1         схема работы обработки 58 (img/work-58-pipeline.png)
 tools/indexnow.ps1    отправка URL в IndexNow (Яндекс, Bing, Seznam, Naver)
 tools/indexnow.json   host, ключ IndexNow, keyLocation, endpoint
 tools/make-avatars.ps1 нарезка квадратных аватаров ролей из исходных фото
@@ -77,7 +82,7 @@ robots.txt        индексация + директива Sitemap
 sitemap.xml       карта сайта (главная, ai-agents.html, works.html, works-stock-forecast.html,
                   works-doc-workplace.html, works-mcp-max-bot.html, works-auto-close-orders.html,
                   works-auto-place-orders.html, works-auto-reserve.html, works-debt-report.html,
-                  works-xl-commissioner-report.html, team.html)
+                  works-xl-commissioner-report.html, works-stock-trap.html, team.html)
 CNAME             домен для GitHub Pages
 .nojekyll         отключает Jekyll: страницы отдаются как есть, без дублей URL без .html
 ```

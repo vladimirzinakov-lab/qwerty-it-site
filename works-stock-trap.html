@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>«Ловушка»: наличие товара у поставщиков с рассылкой — обработка для 1С | qwerty-it.ru</title>
+<meta name="description" content="Внешняя обработка для 1С: собирает позиции «ловушки» из планов закупок, подтягивает остатки и цены поставщиков из загруженных прайсов, показывает, сколько нужно заказать, и рассылает письмо, когда товар появился. Вручную или по расписанию.">
+<meta name="keywords" content="ловушка 1С наличие товара, отслеживание остатков поставщиков, прайсы поставщиков 1С, рассылка писем из 1С, план закупок товаров, триггеры рассылки, УТ 11.4 обработка, КА 2, дополнительная обработка БСП">
+<meta name="author" content="Владимир">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://qwerty-it.ru/works-stock-trap.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="«Ловушка»: наличие товара у поставщиков с рассылкой">
+<meta property="og:description" content="Позиции ловушки из планов закупок, остатки и цены поставщиков, письмо с наличием и ценой — вручную или по расписанию, с гашением триггеров после отправки.">
+<meta property="og:url" content="https://qwerty-it.ru/works-stock-trap.html">
+<meta property="og:image" content="https://qwerty-it.ru/img/work-58-pipeline.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="430">
+<meta property="og:image:alt" content="Схема работы обработки: план закупок, прайсы поставщиков, таблица, письмо, сброс триггеров">
+<meta property="og:site_name" content="Владимир — 1С программист">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="«Ловушка»: наличие товара у поставщиков">
+<meta name="twitter:description" content="Обработка ловит появление товара у поставщиков по прайсам и отправляет письмо с наличием и ценой — без ежедневного ручного поиска.">
+<meta name="twitter:image" content="https://qwerty-it.ru/img/work-58-pipeline.png">
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' font-family='Segoe UI,sans-serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle' dominant-baseline='middle'%3EВ%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta name="theme-color" content="#eef1f4">
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Отслеживание наличия товара у поставщиков, рассылка писем",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "1С:Предприятие 8.3, 1С:Управление торговлей 11.4 / 1С:Комплексная автоматизация 2",
+  "description": "Внешняя обработка собирает строки «ловушки» из проведённых планов закупок, подтягивает остатки и цены поставщиков из регистра прайсов, показывает требуемое количество и рассылает письмо с наличием и ценой по позициям с включённым триггером.",
+  "url": "https://qwerty-it.ru/works-stock-trap.html",
+  "softwareVersion": "2.0.0.1",
+  "author": {"@type": "Person", "name": "Владимир", "url": "https://qwerty-it.ru/"},
+  "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "2500", "description": "Разработка и сопровождение — 2 500 ₽/час"}
+}
+</script>
+</head>
+<body class="page-home">
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a href="tel:+79165609049" class="topbar-phone">📞 +7 (916) 560-90-49</a>
+      <span class="topbar-note">Звоните или пишите в мессенджер — на связи</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Основная навигация">
+      <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true">В</span> Владимир · 1С</a>
+      <button class="nav-toggle" type="button" aria-label="Меню" aria-controls="primary-nav" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="ai-agents.html">AI-агент</a></li>
+        <li><a href="index.html#services">Услуги</a></li>
+        <li><a href="works.html">Мои разработки</a></li>
+        <li><a href="index.html#about">Почему я</a></li>
+        <li><a href="index.html#steps">Как работаю</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li>
+      </ul>
+      <a href="index.html#contacts" class="nav-cta">Обсудить задачу</a>
+    </nav>
+  </header>
+
+  <header class="team-hero">
+    <div class="container">
+      <h1>«Ловушка»: <span>наличие товара у поставщиков</span></h1>
+      <p>Обработка собирает позиции «ловушки» из планов закупок, подтягивает остатки и цены поставщиков из загруженных прайсов, показывает, сколько нужно заказать, — и рассылает письмо, когда товар появился. Вручную из формы или по расписанию.</p>
+      <div class="tags" style="justify-content:center">
+        <span class="tag">1С:УТ 11.4 / КА 2</span>
+        <span class="tag">Внешняя обработка</span>
+        <span class="tag">Дополнительная обработка БСП</span>
+        <span class="tag">Прайсы поставщиков</span>
+        <span class="tag">Письма + расписание</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="problem">
+    <div class="container">
+      <h2>Почему это проблема</h2>
+      <p class="section-sub">Нужные позиции есть в плане закупок, но узнать, появились ли они у поставщиков, можно только руками.</p>
+      <div class="split reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🔎</div>
+          <h3>Как обычно</h3>
+          <p>Менеджер держит в голове список нужных позиций и каждый день открывает прайсы поставщиков: найти по артикулу, посмотреть наличие и цену, записать. Забыл проверить — товар ушёл к конкурентам, а «ловушка» так и стоит без движения.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🪤</div>
+          <h3>С обработкой</h3>
+          <p>Список формируется сам: берутся строки с признаком «Ловушка» из проведённых планов закупок, к ним подтягиваются остатки и цены из загруженных прайсов и считается, сколько требуется. По включённому триггеру уходит письмо — одно на событие, без ежедневного спама.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section-alt">
+    <div class="container">
+      <h2>Как это работает</h2>
+      <p class="section-sub">Пять шагов: от плана закупок до письма на почту.</p>
+      <div class="shots reveal">
+        <figure class="shot">
+          <img src="img/work-58-pipeline.png" width="1200" height="430" alt="Схема работы обработки: строки «ловушки» из плана закупок, остатки и цены из прайсов поставщиков, таблица с требуемым количеством, письмо по триггеру, сброс триггеров" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">План закупок → прайсы → таблица → письмо → сброс триггеров</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>План закупок:</strong> в документе «План закупок товаров» у строк есть признак «Ловушка» — обработка берёт только проведённые планы и только отмеченные строки.</li>
+        <li><strong>Прайсы поставщиков:</strong> остатки, цены и артикул поставщика подтягиваются из регистра цен номенклатуры поставщиков (последний загруженный прайс по каждой позиции).</li>
+        <li><strong>Таблица:</strong> по каждой позиции видно поставщика, остаток, цену и «Требуется» — сумму «заказать» по планам закупок с признаком ловушки.</li>
+        <li><strong>Письмо:</strong> отправляется только по позициям, у которых включён триггер рассылки; в письме — номенклатура, требуемое количество и поставщики с наличием и ценой.</li>
+        <li><strong>Сброс триггеров:</strong> после рассылки обработка гасит триггеры и фиксирует дату события — повторно по той же позиции письмо не придёт, пока ловушку снова не включат.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section id="form">
+    <div class="container">
+      <h2>Рабочее окно: список ловушек и три действия</h2>
+      <p class="section-sub">В таблице — что нужно, у кого есть и по какой цене; кнопки закрывают весь цикл.</p>
+      <div class="shots reveal">
+        <figure class="shot">
+          <img src="img/work-58-form.jpg" width="1200" height="706" alt="Форма обработки: таблица с номенклатурой, партнёром, остатком, ценой и требуемым количеством, кнопки «Заполнить», «Отправить почту», «Выполнить все операции»" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Список ловушек: номенклатура, поставщик, остаток, цена и сколько требуется</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Колонки:</strong> код товара у поставщика, номенклатура, партнёр, остаток, цена и «Требуется» — всё, что нужно для решения «заказывать или ждать».</li>
+        <li><strong>«Заполнить»:</strong> пересобирает таблицу по планам закупок с признаком ловушки и последним прайсам поставщиков.</li>
+        <li><strong>«Отправить почту»:</strong> формирует письмо по текущей таблице и отправляет его получателям из настройки.</li>
+        <li><strong>«Выполнить все операции»:</strong> заполнить, отправить и сбросить триггеры одной кнопкой — этот же сценарий работает по расписанию.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="letter" class="section-alt">
+    <div class="container">
+      <h2>Как выглядит письмо</h2>
+      <p class="section-sub">Одно письмо за проход: по каждой позиции — сколько нужно и у кого уже есть.</p>
+      <div class="split reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">✉️</div>
+          <h3>Что внутри</h3>
+          <p>Тема — «Отслеживание наличие товара у поставщиков (ловушка)». В теле: «Номенклатура: …; Требуется: …», а под ней поставщики в формате «Поставщик (код) В наличии: N; Цена: X». Получатели — из настройки адресов, несколько адресов можно указать через точку с запятой.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🔔</div>
+          <h3>Когда уходит</h3>
+          <p>Только по позициям, у которых включён триггер рассылки. После отправки триггеры гасятся и фиксируется дата события: письмо не повторяется, пока ловушку снова не включат — никакого ежедневного спама.</p>
+        </div>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Пустой список — не ошибка:</strong> если ни по одной позиции нет включённого триггера, письмо просто не отправляется, а в лог пишется, что отправлять нечего.</li>
+        <li><strong>Почта 1С:</strong> отправка идёт через системную учётную запись почты; ошибки отправки попадают в лог, работа обработки не прерывается.</li>
+        <li><strong>Журнал:</strong> по каждому шагу — заполнение таблицы, сколько позиций, какие письма и адреса, сброс триггеров — пишется файл на диске сервера.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="modes">
+    <div class="container">
+      <h2>Два режима: вручную и по расписанию</h2>
+      <p class="section-sub">Обработка регистрируется как дополнительная обработка БСП и добавляет две команды.</p>
+      <div class="steps reveal">
+        <div class="step"><h3>Ручной запуск</h3><p>Команда «(ручной запуск)» открывает форму: проверяете список, отправляете письмо или выполняете все операции.</p></div>
+        <div class="step"><h3>По расписанию</h3><p>Команда «(по расписанию)» вызывается серверным методом и делает весь цикл: заполнить, отправить, сбросить триггеры.</p></div>
+        <div class="step"><h3>Журнал</h3><p>Каждый проход пишется в файл: сколько позиций, что отправлено, кому, какие ошибки — разбор не по памяти.</p></div>
+        <div class="step"><h3>Задел на будущее</h3><p>В коде есть готовый сценарий автоматического размещения заказа у поставщика через B2B API (заголовок, строки, ожидание результата). В текущей поставке он отключён — работает рассылка.</p></div>
+      </div>
+      <div class="callout" style="margin-top:28px">
+        <strong>Почему письмо не спамит:</strong> триггер — это отдельная запись по номенклатуре. Сработал, письмо ушло, триггер погас. Следующее письмо будет только после того, как ловушку снова включат.
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers" class="section-alt">
+    <div class="container">
+      <h2>Что даёт обработка</h2>
+      <p class="section-sub">Ежедневный обход прайсов руками заменяется одним письмом с готовым списком.</p>
+      <div class="stats four reveal">
+        <div class="stat"><div class="num">2</div><div class="lbl">источника: план закупок и прайсы</div></div>
+        <div class="stat"><div class="num">3</div><div class="lbl">действия: заполнить, отправить, всё сразу</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">режима: форма и расписание</div></div>
+        <div class="stat"><div class="num">1</div><div class="lbl">письмо за проход — по включённым триггерам</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="container">
+      <h2>Честно об ограничениях</h2>
+      <p class="section-sub">Чтобы не ждать от обработки лишнего.</p>
+      <ul class="ticks reveal">
+        <li><strong>Нужны загруженные прайсы:</strong> наличие, цены и артикул поставщика берутся из регистра цен номенклатуры поставщиков — если прайс не загружен, позиция останется без данных.</li>
+        <li><strong>Список задаётся планом закупок:</strong> в обработку попадают только проведённые планы и строки с признаком «Ловушка» — это осознанный фильтр, а не «вся номенклатура».</li>
+        <li><strong>Триггеры гасятся после отправки:</strong> защита от повторов означает, что ловушку нужно включать снова, когда она снова нужна.</li>
+        <li><strong>Получатели — из настройки:</strong> адреса живут в справочнике констант, а не в карточке партнёра; несколько адресов разделяются точкой с запятой.</li>
+        <li><strong>Авто-заказ поставщику отключён:</strong> в текущей поставке выполняется только рассылка; сценарий заказа через B2B API есть в коде, но не включён.</li>
+        <li><strong>Нужны права:</strong> обработка пишет в регистры и отправляет письма, поэтому регистрируется без безопасного режима.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="try" class="section-alt">
+    <div class="container">
+      <h2>Как попробовать</h2>
+      <div class="steps reveal">
+        <div class="step"><h3>Копия базы</h3><p>Обработка внешняя: конфигурацию не меняет, снимается одной командой.</p></div>
+        <div class="step"><h3>Настройка</h3><p>Проверяем, что прайсы поставщиков загружены, а нужные строки отмечены ловушкой; задаём адреса получателей.</p></div>
+        <div class="step"><h3>Прогон и сверка</h3><p>Заполняем таблицу, сверяем наличие и цены, отправляем письмо на тестовый адрес и проверяем журнал.</p></div>
+      </div>
+      <div class="ai-cta reveal">
+        <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="btn">Обсудить внедрение</a>
+        <a href="works.html" class="btn btn-secondary">Все разработки</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Владимир — 1С-программист. Официальный партнёр 1С. Аутсорсинг и разработка на 1С. Стоимость часа — 2 500 ₽.
+    </div>
+  </footer>
+
+  <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="sticky-tg" aria-label="Написать в Telegram">✈️</a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
