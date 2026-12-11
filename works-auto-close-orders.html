@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Автоматическое закрытие заказов клиента — обработка для 1С:УТ 11.4 | qwerty-it.ru</title>
+<meta name="description" content="Внешняя обработка для 1С:Управление торговлей 11.4: находит заказы клиентов, по которым не создано ни одного документа-основания, и закрывает их со статусом «Закрыт» — по расписанию или вручную, с причиной отмены и логом по каждому решению.">
+<meta name="keywords" content="автоматическое закрытие заказов клиента 1С, закрыть заказы клиентов пачкой, УТ 11.4 обработка, дополнительная обработка БСП, регламентное задание 1С, причина отмены заказа, неотработанные строки заказа">
+<meta name="author" content="Владимир">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://qwerty-it.ru/works-auto-close-orders.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Автоматическое закрытие заказов клиента — обработка для 1С:УТ 11.4">
+<meta property="og:description" content="Закрывает только те заказы, где нет ни одной реализации, оплаты или заявки: окно дат, 11 видов документов-оснований, региональные правила и лог решений. Работает по расписанию или вручную.">
+<meta property="og:url" content="https://qwerty-it.ru/works-auto-close-orders.html">
+<meta property="og:image" content="https://qwerty-it.ru/img/work-011-1-pipeline.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="430">
+<meta property="og:image:alt" content="Схема работы обработки: заказы, проверка оснований, отсечки, закрытие, лог">
+<meta property="og:site_name" content="Владимир — 1С программист">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Автоматическое закрытие заказов клиента для 1С">
+<meta name="twitter:description" content="Заказы без документов-оснований закрываются пачкой: статус «Закрыт», причина отмены, отмена неотработанных строк, лог по каждому заказу.">
+<meta name="twitter:image" content="https://qwerty-it.ru/img/work-011-1-pipeline.png">
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' font-family='Segoe UI,sans-serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle' dominant-baseline='middle'%3EВ%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta name="theme-color" content="#eef1f4">
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Автоматическое закрытие заказов клиента",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "1С:Предприятие 8.3, 1С:Управление торговлей 11.4",
+  "description": "Внешняя обработка находит заказы клиентов в заданном окне дат, по которым не создано ни одного документа-основания, и закрывает их со статусом «Закрыт»: проставляет причину отмены, отменяет неотработанные строки и пишет лог по каждому заказу.",
+  "url": "https://qwerty-it.ru/works-auto-close-orders.html",
+  "softwareVersion": "1.0",
+  "author": {"@type": "Person", "name": "Владимир", "url": "https://qwerty-it.ru/"},
+  "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "2500", "description": "Разработка и сопровождение — 2 500 ₽/час"}
+}
+</script>
+</head>
+<body class="page-home">
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a href="tel:+79165609049" class="topbar-phone">📞 +7 (916) 560-90-49</a>
+      <span class="topbar-note">Звоните или пишите в мессенджер — на связи</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Основная навигация">
+      <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true">В</span> Владимир · 1С</a>
+      <button class="nav-toggle" type="button" aria-label="Меню" aria-controls="primary-nav" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="ai-agents.html">AI-агент</a></li>
+        <li><a href="index.html#services">Услуги</a></li>
+        <li><a href="works.html">Мои разработки</a></li>
+        <li><a href="index.html#cases">Кейсы</a></li>
+        <li><a href="index.html#about">Почему я</a></li>
+        <li><a href="index.html#steps">Как работаю</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li>
+      </ul>
+      <a href="index.html#contacts" class="nav-cta">Обсудить задачу</a>
+    </nav>
+  </header>
+
+  <header class="team-hero">
+    <div class="container">
+      <h1>Автоматическое закрытие <span>заказов клиента</span></h1>
+      <p>Обработка находит заказы, по которым так и не создали ни одной реализации, оплаты или заявки, и закрывает их со статусом «Закрыт». По расписанию или вручную, с причиной отмены и логом по каждому решению.</p>
+      <div class="tags" style="justify-content:center">
+        <span class="tag">1С:УТ 11.4</span>
+        <span class="tag">Внешняя обработка</span>
+        <span class="tag">Дополнительная обработка БСП</span>
+        <span class="tag">Регламентное задание</span>
+        <span class="tag">Лог решений</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="problem">
+    <div class="container">
+      <h2>Почему это проблема</h2>
+      <p class="section-sub">Заказы без движения месяцами висят в статусе «в работе» — и портят отчёты, резервы и планы.</p>
+      <div class="split reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🕸</div>
+          <h3>Как обычно</h3>
+          <p>Клиент сделал заказ, потом передумал: менеджер пообещал, но так и не выставил реализацию, оплаты нет, документы не созданы. Заказ остаётся в статусе «в работе» и продолжает попадать в отчёты и планирование. Закрывать руками — долго и страшно: за один проход легко закрыть живой заказ, по которому просто ещё не успели оформить документы.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🧹</div>
+          <h3>С обработкой</h3>
+          <p>Берётся окно дат, отбираются только заказы, по которым вообще ничего не создано: ни реализации, ни оплаты, ни заявки. Закрываются они пачкой — со статусом «Закрыт», причиной отмены и отменой неотработанных строк. Спорные заказы остаются в работе, и в логе видно, почему каждый пропущен.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section-alt">
+    <div class="container">
+      <h2>Как это работает</h2>
+      <p class="section-sub">Один проход — пять шагов: от списка заказов до лога решений.</p>
+      <div class="shots reveal">
+        <figure class="shot">
+          <img src="img/work-011-1-pipeline.png" width="1200" height="430" alt="Схема работы обработки: отбор заказов клиента, проверка 11 видов документов-оснований, отсечки по региону и оплате, закрытие со статусом «Закрыт», лог решений" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Заказы → проверка оснований → отсечки → закрытие → лог: весь цикл выполняется одной обработкой</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Отбор заказов:</strong> только проведённые заказы клиента, дата которых попадает в окно, и статус ещё не «Закрыт». Окно — пять дней: например, с 20-го по 25-е число.</li>
+        <li><strong>Проверка оснований:</strong> по каждому заказу ищутся документы, созданные на его основании. Если найден хоть один — заказ не закрывается.</li>
+        <li><strong>Отсечки:</strong> регион партнёра, флаг «не закрывать автоматически» и признак «есть строки к отгрузке при неполной оплате» — каждый случай пропускается с записью в лог.</li>
+        <li><strong>Закрытие:</strong> заказ блокируется, получает статус «Закрыт» и причину отмены, неотработанные строки отменяются, документ записывается с проведением.</li>
+        <li><strong>Лог:</strong> в файл пишется всё — окно дат, сколько заказов отобрано, что закрыто, что пропущено и по какой причине, ошибки блокировки и записи.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section id="checks">
+    <div class="container">
+      <h2>Что именно проверяется</h2>
+      <p class="section-sub">Заказ считается «пустым» только если по нему нет ни одного документа. Список оснований — не «примерно», а конкретный.</p>
+      <div class="grid wide reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">📄</div>
+          <h3>11 видов документов-оснований</h3>
+          <p>Реализация товаров и услуг, акт выполненных работ, заказ поставщику, заказ на перемещение, заказ на сборку, расходный ордер на товары, доверенность выданная, претензия, приходный кассовый ордер, операция по платёжной карте, поступление безналичных денежных средств.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🗺</div>
+          <h3>Регион партнёра</h3>
+          <p>Регион берётся из бизнес-региона партнёра. Контур «Москва и МО» обрабатывается отдельно от регионов — в том числе с другим сроком «дней до закрытия».</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🛡</div>
+          <h3>Ручные исключения</h3>
+          <p>У заказа есть флаг «не закрывать автоматически» — достаточно его включить, и обработка пройдёт мимо, записав это в лог.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🚚</div>
+          <h3>Ещё не отработано</h3>
+          <p>Если в заказе есть строки с вариантом обеспечения «Отгрузить», а оплата пришла не полностью — заказ не закрывается: по нему ещё есть работа.</p>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:28px">
+        <strong>Закрыть «живой» заказ нельзя:</strong> любая созданная по заказу бумага — от заявки поставщику до расшифровки платежа — снимает заказ с обработки.
+      </div>
+    </div>
+  </section>
+
+  <section id="form" class="section-alt">
+    <div class="container">
+      <h2>Ручной режим: видно всё до закрытия</h2>
+      <p class="section-sub">Форма открывается из «Дополнительные отчеты и обработки»: период и регион подставляются по настройке, список заказов — по кнопке.</p>
+      <div class="shots reveal">
+        <figure class="shot">
+          <img src="img/work-011-1-form.png" width="1030" height="349" alt="Форма обработки: период 01.01.2026–31.12.2026, регион «Москва и МО», кнопки «Заполнить заказы» и «Закрыть заказы», список заказов клиента с галочками" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Форма: период, регион, список заказов с галочками «Обрабатывать» и две кнопки — заполнить и закрыть</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Период и регион</strong> подставляются сразу при открытии: окончание периода — «сегодня минус N дней» из настроек, начало — на пять дней раньше. Дальше можно поправить руками.</li>
+        <li><strong>«Заполнить заказы»</strong> собирает список с теми же проверками, что и автоматический режим. Если в списке уже что-то есть — спросит подтверждение, потому что таблица будет очищена.</li>
+        <li><strong>Галочки «Обрабатывать»</strong> можно снять выборочно или снять/поставить у всех сразу — закрываются только отмеченные заказы.</li>
+        <li><strong>«Закрыть заказы»</strong> спрашивает подтверждение и после работы сообщает результат: «Успешно закрыт 1 заказ», «закрыто 3 заказа», «закрыто N заказов» — или предупреждает, что закрыть не удалось ничего.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="modes">
+    <div class="container">
+      <h2>Два режима: вручную и по расписанию</h2>
+      <p class="section-sub">Обработка регистрируется как дополнительная обработка БСП и добавляет две команды.</p>
+      <div class="steps reveal">
+        <div class="step"><h3>Открытие формы</h3><p>Команда «Автоматическое закрытие заказов клиента»: смотрите список, снимаете галочки, закрываете выбранное.</p></div>
+        <div class="step"><h3>Серверный вызов</h3><p>Команда «Автоматическое закрытие заказов клиента (авт)» — её можно поставить в регламентное задание и запускать без человека.</p></div>
+        <div class="step"><h3>Два прохода</h3><p>Сначала контур «Москва и МО», затем регионы — со своим сроком «дней до закрытия» из настроек.</p></div>
+        <div class="step"><h3>Запись результата</h3><p>Каждый проход пишет в лог: сколько заказов попало в выборку, сколько закрыто, что пропущено и почему.</p></div>
+      </div>
+      <div class="callout" style="margin-top:28px">
+        <strong>Настройка сроков:</strong> «сколько дней заказу ждать закрытия» хранится в справочнике констант — отдельно для Москвы и МО, отдельно для регионов. Меняется без правки кода.
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers" class="section-alt">
+    <div class="container">
+      <h2>Что даёт обработка</h2>
+      <p class="section-sub">Один проход закрывает десятки «мёртвых» заказов — и не трогает те, где ещё есть работа.</p>
+      <div class="stats four reveal">
+        <div class="stat"><div class="num">11</div><div class="lbl">видов документов-оснований</div></div>
+        <div class="stat"><div class="num">5</div><div class="lbl">дней в окне отбора</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">режима: форма и расписание</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">контура: Москва и МО / регионы</div></div>
+      </div>
+      <div class="callout" style="margin-top:32px">
+        <strong>Что остаётся в базе:</strong> закрытые заказы никуда не удаляются — у них статус «Закрыт», причина отмены «Автоматическое закрытие заказов» и отменённые неотработанные строки. Историю видно в самом документе и в логе.
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="container">
+      <h2>Честно об ограничениях</h2>
+      <p class="section-sub">Чтобы не ждать от обработки лишнего.</p>
+      <ul class="ticks reveal">
+        <li><strong>Конфигурация:</strong> обработка опирается на заказы клиента, статусы заказов, причины отмены и типовые документы «Управления торговлей 11.4». В других конфигурациях список оснований и модуль корректировки строк придётся адаптировать.</li>
+        <li><strong>Список оснований фиксирован:</strong> если учёт ведётся собственными документами на основании заказа, их нужно добавить в запрос — иначе заказ с таким документом попадёт в закрытие.</li>
+        <li><strong>Регион — из бизнес-региона партнёра:</strong> если он не заполнен, заказ уйдёт в контур «регионы» и может закрыться по другому сроку.</li>
+        <li><strong>Неотработанные строки отменяются:</strong> это штатное поведение закрытия. Если строки ещё нужны — включите флаг «не закрывать автоматически» у заказа.</li>
+        <li><strong>Нужны права:</strong> обработка пишет и проводит документы, поэтому регистрируется без безопасного режима — доступ выдаётся тем, кто вправе закрывать заказы.</li>
+        <li><strong>Первый запуск — на копии:</strong> логику отбора стоит проверить на копии базы: список закрываемых заказов зависит от того, как в базе заполнены регионы и статусы.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="try" class="section-alt">
+    <div class="container">
+      <h2>Как попробовать</h2>
+      <div class="steps reveal">
+        <div class="step"><h3>Копия базы</h3><p>Обработка внешняя: конфигурацию не меняет, снимается одной командой.</p></div>
+        <div class="step"><h3>Настройка сроков</h3><p>Задаём «дней до закрытия» для Москвы и МО и для регионов, проверяем регионы у партнёров.</p></div>
+        <div class="step"><h3>Прогон и сверка</h3><p>Смотрим список заказов до закрытия, закрываем на копии и сверяем лог: что закрыто, что пропущено.</p></div>
+      </div>
+      <div class="ai-cta reveal">
+        <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="btn">Обсудить внедрение</a>
+        <a href="works.html" class="btn btn-secondary">Все разработки</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Владимир — 1С-программист. Официальный партнёр 1С. Аутсорсинг и разработка на 1С. Стоимость часа — 2 500 ₽.
+    </div>
+  </footer>
+
+  <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="sticky-tg" aria-label="Написать в Telegram">✈️</a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
