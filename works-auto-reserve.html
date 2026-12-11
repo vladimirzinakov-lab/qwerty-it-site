@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Автоматическое резервирование по поступлению — обработка для 1С | qwerty-it.ru</title>
+<meta name="description" content="Внешняя обработка для 1С: по приходному ордеру на товары находит заказы клиентов по тому же складу и автоматически резервирует товар — типовым действием «Резервировать», с записью и проведением заказов. Запуск при поступлении или вручную из формы.">
+<meta name="keywords" content="автоматическое резервирование 1С, резервирование по поступлению, резерв в заказах клиентов, приходный ордер на товары, вариант обеспечения, УТ 11.4 обработка, КА 2, дополнительная обработка БСП">
+<meta name="author" content="Владимир">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://qwerty-it.ru/works-auto-reserve.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Автоматическое резервирование по поступлению — обработка для 1С">
+<meta property="og:description" content="Товар пришёл — резерв встал в заказы: отбор по складу и номенклатуре прихода, приоритет по оплате и дате отгрузки, типовое действие «Резервировать», журнал по каждому заказу.">
+<meta property="og:url" content="https://qwerty-it.ru/works-auto-reserve.html">
+<meta property="og:image" content="https://qwerty-it.ru/img/work-078-pipeline.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="430">
+<meta property="og:image:alt" content="Схема работы обработки: поступление, отбор заказов, сортировка, резерв, журнал">
+<meta property="og:site_name" content="Владимир — 1С программист">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Автоматическое резервирование по поступлению для 1С">
+<meta name="twitter:description" content="Резерв ставится сразу по приходу: заказы отбираются по складу и номенклатуре, резервируются типовым механизмом обеспечения.">
+<meta name="twitter:image" content="https://qwerty-it.ru/img/work-078-pipeline.png">
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' font-family='Segoe UI,sans-serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle' dominant-baseline='middle'%3EВ%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta name="theme-color" content="#eef1f4">
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Автоматическое резервирование по поступлению",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "1С:Предприятие 8.3, 1С:Комплексная автоматизация 2 / 1С:Управление торговлей 11.4",
+  "description": "Внешняя обработка по приходному ордеру на товары находит заказы клиентов по тому же складу и номенклатуре, сортирует их по проценту оплаты и дате отгрузки и резервирует товар типовым действием обеспечения «Резервировать», записывая и проводя заказы.",
+  "url": "https://qwerty-it.ru/works-auto-reserve.html",
+  "softwareVersion": "1.1",
+  "author": {"@type": "Person", "name": "Владимир", "url": "https://qwerty-it.ru/"},
+  "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "2500", "description": "Разработка и сопровождение — 2 500 ₽/час"}
+}
+</script>
+</head>
+<body class="page-home">
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a href="tel:+79165609049" class="topbar-phone">📞 +7 (916) 560-90-49</a>
+      <span class="topbar-note">Звоните или пишите в мессенджер — на связи</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Основная навигация">
+      <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true">В</span> Владимир · 1С</a>
+      <button class="nav-toggle" type="button" aria-label="Меню" aria-controls="primary-nav" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="ai-agents.html">AI-агент</a></li>
+        <li><a href="index.html#services">Услуги</a></li>
+        <li><a href="works.html">Мои разработки</a></li>
+        <li><a href="index.html#cases">Кейсы</a></li>
+        <li><a href="index.html#about">Почему я</a></li>
+        <li><a href="index.html#steps">Как работаю</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li>
+      </ul>
+      <a href="index.html#contacts" class="nav-cta">Обсудить задачу</a>
+    </nav>
+  </header>
+
+  <header class="team-hero">
+    <div class="container">
+      <h1>Автоматическое резервирование <span>по поступлению</span></h1>
+      <p>Товар пришёл на склад — резерв сразу встал в заказы клиентов. Обработка берёт приходный ордер, находит заказы по тому же складу и номенклатуре и резервирует их типовым действием «Резервировать» — с записью и проведением. Запуск при поступлении или вручную из формы.</p>
+      <div class="tags" style="justify-content:center">
+        <span class="tag">1С:КА 2 / УТ 11.4</span>
+        <span class="tag">Внешняя обработка</span>
+        <span class="tag">Дополнительная обработка БСП</span>
+        <span class="tag">Типовое обеспечение</span>
+        <span class="tag">Журнал решений</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="problem">
+    <div class="container">
+      <h2>Почему это проблема</h2>
+      <p class="section-sub">Товар уже на складе, а заказы ждут: резерв ставится руками, и при потоке приходов это не успевает делать никто.</p>
+      <div class="split reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">⏳</div>
+          <h3>Как обычно</h3>
+          <p>Пришёл товар — кладовщик или менеджер идёт в журнал заказов, ищет, кому эта номенклатура нужна, открывает каждый заказ и жмёт «Резервировать». Пока ищут и резервируют, товар лежит свободным: его может забрать другой заказ или продажа «сейчас». Часть заказов так и остаётся без резерва.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>С обработкой</h3>
+          <p>Резерв встаёт сразу по проведению прихода. Обработка берёт склад и номенклатуру из приходного ордера, находит подходящие заказы, сортирует их по оплате и дате отгрузки и резервирует типовым действием — тем же, что кнопка «Резервировать». Всё, что произошло, видно в журнале.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section-alt">
+    <div class="container">
+      <h2>Как это работает</h2>
+      <p class="section-sub">Один проход — пять шагов: от приходного ордера до записи в журнале.</p>
+      <div class="shots reveal">
+        <figure class="shot">
+          <img src="img/work-078-pipeline.png" width="1200" height="430" alt="Схема работы обработки: приходный ордер задаёт склад и номенклатуру, отбор заказов по статусу и варианту обеспечения, сортировка по оплате и дате отгрузки, резервирование типовым действием, журнал" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Поступление → отбор → сортировка → резерв → журнал: цикл выполняется при проведении прихода</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Документ приёмки:</strong> приходный ордер на товары. Из него берутся склад, номенклатура всех строк и общее количество к распределению.</li>
+        <li><strong>Отбор заказов:</strong> проведённые заказы клиентов по тому же складу, статус «К обеспечению», вариант обеспечения строки «К обеспечению» или «Резервировать по мере поступления», номенклатура из прихода, дата заказа не старше 180 дней, строки не отменены.</li>
+        <li><strong>Сортировка:</strong> сначала по убыванию процента оплаты, затем по дате отгрузки, внутри заказа — по номеру строки. Если прихода меньше, чем нужно, первыми обеспечиваются более оплаченные и более срочные заказы.</li>
+        <li><strong>Резервирование:</strong> вызывается типовое действие обеспечения «Резервировать»: строки переводятся в «Резервировать на складе», количество резервируется по остаткам. При частичном поступлении строка разбивается.</li>
+        <li><strong>Расход прихода:</strong> обработка идёт по заказам, пока не израсходовано количество прихода. В журнале видно «распределено N, осталось N» — сколько прихода ушло и сколько осталось свободным.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section id="rules">
+    <div class="container">
+      <h2>Правила отбора и приоритеты</h2>
+      <p class="section-sub">Логика описана явно, чтобы не было сюрпризов «почему зарезервировался этот заказ, а не тот».</p>
+      <div class="grid wide reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🏬</div>
+          <h3>Только свой склад</h3>
+          <p>Склад берётся из документа приёмки: заказы по другим складам не участвуют — резерв не «перетечёт» между складами.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">📋</div>
+          <h3>Статус и вариант</h3>
+          <p>Заказ проведён и стоит в статусе «К обеспечению»; строка — с вариантом «К обеспечению» или «Резервировать по мере поступления». Отменённые строки пропускаются.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">📅</div>
+          <h3>Не старше 180 дней</h3>
+          <p>Заказы старше 180 дней в отбор не попадают: старые «хвосты» не отбирают резерв у актуальных заказов.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">💰</div>
+          <h3>Оплата, затем срочность</h3>
+          <p>Сначала резервируются заказы с большим процентом оплаты, затем с более ранней датой отгрузки. При нехватке товара это и есть приоритет.</p>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:28px">
+        <strong>Резерв — типовой:</strong> обработка не считает обеспечение «по-своему», а вызывает типовое действие обеспечения «Резервировать» — то же, что кнопка в заказе. Поэтому результат совпадает с ручным резервированием.
+      </div>
+    </div>
+  </section>
+
+  <section id="form" class="section-alt">
+    <div class="container">
+      <h2>Ручной режим: видно, что и куда зарезервируется</h2>
+      <p class="section-sub">Форма открывается из «Дополнительные отчеты и обработки»: выбираете документ приёмки, заполняете список заказов, отмечаете нужные.</p>
+      <div class="shots reveal">
+        <figure class="shot">
+          <img src="img/work-078-form.png" width="1243" height="243" alt="Форма обработки: документ приёмки — приходный ордер на товары, кнопки «Заполнить» и «Выполнить резервирование», таблица заказов с номенклатурой, датой отгрузки, процентом оплаты и вариантом обеспечения" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Форма: документ приёмки, «Заполнить», «Выполнить резервирование» и таблица заказов с приоритетами</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Документ приёмки:</strong> приходный ордер на товары — его склад и номенклатура определяют, какие заказы попадут в список. Если документ не выбран, обработка сообщит: «Не выбран документ приемки».</li>
+        <li><strong>«Заполнить»</strong> очищает таблицу и собирает заказы заново. В таблице сразу видны дата отгрузки, процент оплаты и вариант обеспечения — то, по чему считается приоритет.</li>
+        <li><strong>Колонка «Выбран»:</strong> после «Заполнить» ни одна строка не отмечена — в ручном режиме заказы нужно отметить. Пустой список означает «ничего не резервировать».</li>
+        <li><strong>«Выполнить резервирование»</strong> резервирует отмеченные заказы; результат и ошибки — в заказах и в журнале.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section id="modes">
+    <div class="container">
+      <h2>Два режима: при поступлении и вручную</h2>
+      <p class="section-sub">Обработка регистрируется как дополнительная обработка БСП; автоматический запуск выполняет расширение.</p>
+      <div class="steps reveal">
+        <div class="step"><h3>Автоматически</h3><p>После проведения документа поступления обработка вызывается из расширения и берёт в работу все заказы, попавшие в отбор.</p></div>
+        <div class="step"><h3>Вручную из формы</h3><p>Тот же механизм, но под контролем: видно список, можно оставить только нужные заказы — удобно для проверки и разбора спорных случаев.</p></div>
+        <div class="step"><h3>Журнал</h3><p>Каждый шаг пишется в файл: ордер, склад, режим, количество прихода, заказы, «распределено / осталось», ошибки.</p></div>
+        <div class="step"><h3>Ошибки не останавливают</h3><p>Если по заказу ошибка — она попадает в журнал, а обработка идёт к следующему заказу. Резерв остальных не теряется.</p></div>
+      </div>
+      <div class="callout" style="margin-top:28px">
+        <strong>Заказ перепроводится:</strong> запись и проведение выполняет типовое действие. Если заказ в этот момент открыт у менеджера, в журнале появится ошибка, а заказ не изменится — резервирование можно повторить.
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers" class="section-alt">
+    <div class="container">
+      <h2>Что даёт обработка</h2>
+      <p class="section-sub">Резерв появляется в момент прихода, а не «когда дойдут руки».</p>
+      <div class="stats four reveal">
+        <div class="stat"><div class="num">180</div><div class="lbl">дней — граница отбора заказов</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">режима: при поступлении и из формы</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">варианта обеспечения в отборе</div></div>
+        <div class="stat"><div class="num">0</div><div class="lbl">правок конфигурации</div></div>
+      </div>
+      <div class="callout" style="margin-top:32px">
+        <strong>Что видно в журнале:</strong> ордер и склад, режим запуска, количество прихода, по каждому заказу — строк и количество к обеспечению, «распределено N, осталось N», а также «заказ не проведён», «заказ не изменён» или текст ошибки.
+      </div>
+    </div>
+  </section>
+
+
+  <section id="limits">
+    <div class="container">
+      <h2>Честно об ограничениях</h2>
+      <p class="section-sub">Чтобы не ждать от обработки лишнего.</p>
+      <ul class="ticks reveal">
+        <li><strong>Конфигурация:</strong> разработка опирается на механизм обеспечения «Комплексной автоматизации 2» / «Управления торговлей 11.4»: приходные ордера, статусы заказов, варианты и действия обеспечения. В других конфигурациях её нужно адаптировать.</li>
+        <li><strong>Автозапуск — расширением:</strong> без установленного расширения автоматического резервирования при поступлении не будет, останется ручной запуск из формы.</li>
+        <li><strong>Действие применяется ко всему заказу:</strong> типовой механизм сам решает, какие строки перевести в «Резервировать на складе». Если по другим товарам есть свободный остаток, они тоже могут быть зарезервированы.</li>
+        <li><strong>Журнал пишется в фиксированный путь:</strong> папка для файла журнала должна существовать; если её нет — сообщение об ошибке записи, на само резервирование это не влияет.</li>
+        <li><strong>Проверено на одном сценарии:</strong> один заказ и один приход; массовые сценарии, несколько складов и организаций, конкуренция за остаток — стоит проверить на ваших данных.</li>
+        <li><strong>Нужны права:</strong> обработка пишет и проводит заказы, поэтому регистрируется без безопасного режима.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="try" class="section-alt">
+    <div class="container">
+      <h2>Как попробовать</h2>
+      <div class="steps reveal">
+        <div class="step"><h3>Копия базы</h3><p>Обработка внешняя: конфигурацию не меняет, снимается одной командой.</p></div>
+        <div class="step"><h3>Прогон на приходе</h3><p>Берём реальный приходный ордер, смотрим список заказов и резервируем на копии.</p></div>
+        <div class="step"><h3>Сверка результата</h3><p>Проверяем заказы и журнал: что зарезервировано, сколько прихода осталось, где были ошибки.</p></div>
+      </div>
+      <div class="ai-cta reveal">
+        <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="btn">Обсудить внедрение</a>
+        <a href="works.html" class="btn btn-secondary">Все разработки</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Владимир — 1С-программист. Официальный партнёр 1С. Аутсорсинг и разработка на 1С. Стоимость часа — 2 500 ₽.
+    </div>
+  </footer>
+
+  <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="sticky-tg" aria-label="Написать в Telegram">✈️</a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
