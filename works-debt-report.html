@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Отчёт «Задолженность клиентов» с рассылкой менеджерам — обработка для 1С | qwerty-it.ru</title>
+<meta name="description" content="Внешняя обработка для 1С: собирает дебиторскую задолженность из регистров расчётов, делит её на просроченную и график погашения, строит отчёт по партнёрам и договорам и рассылает каждому менеджеру его файл Excel — вручную или по расписанию.">
+<meta name="keywords" content="отчет задолженность клиентов 1С, дебиторская задолженность рассылка, расчеты с клиентами по срокам, просроченная задолженность отчет, рассылка Excel менеджерам, УТ 11.4 обработка, КА 2, дополнительная обработка БСП">
+<meta name="author" content="Владимир">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://qwerty-it.ru/works-debt-report.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Отчёт «Задолженность клиентов» с рассылкой менеджерам">
+<meta property="og:description" content="Просроченная задолженность и график погашения по партнёрам и договорам; каждый менеджер получает свой файл Excel на почту — вручную или по расписанию.">
+<meta property="og:url" content="https://qwerty-it.ru/works-debt-report.html">
+<meta property="og:image" content="https://qwerty-it.ru/img/work-053-01-pipeline.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="430">
+<meta property="og:image:alt" content="Схема работы обработки: данные расчётов, партнёры менеджера, деление на просрочку и график, отчёт, рассылка">
+<meta property="og:site_name" content="Владимир — 1С программист">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Отчёт «Задолженность клиентов» с рассылкой">
+<meta name="twitter:description" content="Задолженность по партнёрам и договорам с днями просрочки и сальдо — и рассылка Excel каждому менеджеру по его клиентам.">
+<meta name="twitter:image" content="https://qwerty-it.ru/img/work-053-01-pipeline.png">
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' font-family='Segoe UI,sans-serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle' dominant-baseline='middle'%3EВ%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta name="theme-color" content="#eef1f4">
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Отчет Задолженность клиентов, рассылка",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "1С:Предприятие 8.3, 1С:Управление торговлей 11.4 / 1С:Комплексная автоматизация 2",
+  "description": "Внешняя обработка формирует отчёт по дебиторской задолженности из регистров расчётов с клиентами: просроченная задолженность и график погашения по партнёрам, договорам и заказам, с днями просрочки и сальдо; рассылает Excel каждому менеджеру по его партнёрам.",
+  "url": "https://qwerty-it.ru/works-debt-report.html",
+  "softwareVersion": "1.0.0.1",
+  "author": {"@type": "Person", "name": "Владимир", "url": "https://qwerty-it.ru/"},
+  "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "2500", "description": "Разработка и сопровождение — 2 500 ₽/час"}
+}
+</script>
+</head>
+<body class="page-home">
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a href="tel:+79165609049" class="topbar-phone">📞 +7 (916) 560-90-49</a>
+      <span class="topbar-note">Звоните или пишите в мессенджер — на связи</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Основная навигация">
+      <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true">В</span> Владимир · 1С</a>
+      <button class="nav-toggle" type="button" aria-label="Меню" aria-controls="primary-nav" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="ai-agents.html">AI-агент</a></li>
+        <li><a href="index.html#services">Услуги</a></li>
+        <li><a href="works.html">Мои разработки</a></li>
+        <li><a href="index.html#cases">Кейсы</a></li>
+        <li><a href="index.html#about">Почему я</a></li>
+        <li><a href="index.html#steps">Как работаю</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li>
+      </ul>
+      <a href="index.html#contacts" class="nav-cta">Обсудить задачу</a>
+    </nav>
+  </header>
+
+  <header class="team-hero">
+    <div class="container">
+      <h1>Задолженность клиентов <span>с рассылкой менеджерам</span></h1>
+      <p>Обработка собирает дебиторскую задолженность из регистров расчётов, делит её на просроченную и график погашения, строит отчёт по партнёрам, договорам и заказам — и рассылает каждому менеджеру его файл Excel. Вручную из формы или по расписанию.</p>
+      <div class="tags" style="justify-content:center">
+        <span class="tag">1С:УТ 11.4 / КА 2</span>
+        <span class="tag">Внешняя обработка</span>
+        <span class="tag">Дополнительная обработка БСП</span>
+        <span class="tag">Excel + письмо</span>
+        <span class="tag">Версия 1.0.0.1</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="problem">
+    <div class="container">
+      <h2>Почему это проблема</h2>
+      <p class="section-sub">Задолженность видна в 1С, но до менеджера доходит в виде «сделай себе выгрузку и посмотри».</p>
+      <div class="split reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">📉</div>
+          <h3>Как обычно</h3>
+          <p>Отчёт по задолженности смотрят в 1С, потом выгружают в Excel и отправляют менеджерам — каждому свою часть, вручную. Просроченное и график ближайших платежей путаются в одной таблице, а часть клиентов так и остаётся без напоминания: руки не доходят.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">📬</div>
+          <h3>С обработкой</h3>
+          <p>Один проход: по каждому менеджеру собирается его портфель, считается просрочка и график погашения на N дней вперёд, формируется отчёт по партнёрам, договорам и заказам — и уходит письмом с файлом Excel. По расписанию это происходит без участия человека.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section-alt">
+    <div class="container">
+      <h2>Как это работает</h2>
+      <p class="section-sub">Один проход — пять шагов: от регистров расчётов до письма менеджеру.</p>
+      <div class="shots reveal">
+        <figure class="shot">
+          <img src="img/work-053-01-pipeline.png" width="1200" height="430" alt="Схема работы обработки: данные регистров расчётов, партнёры менеджера, деление на просрочку и график погашения, отчёт по договорам и заказам, рассылка Excel" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Данные → партнёры → деление на просрочку и график → отчёт → рассылка: весь цикл выполняется одной обработкой</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Данные:</strong> остатки регистров расчётов с клиентами — по срокам оплаты, план оплат и план отгрузок — вместе с аналитикой по партнёрам. «Наше предприятие» исключено, объекты расчётов ограничены датой начала отчёта из настройки.</li>
+        <li><strong>Партнёры:</strong> если партнёр не задан вручную, отбираются те, у которых основной менеджер — выбранный пользователь. Каждый менеджер получает только свой портфель.</li>
+        <li><strong>Деление:</strong> плановая дата погашения в будущем и в пределах N дней — это «график погашения»; дата в прошлом (при плановой оплате кредит и ненулевом сальдо) — «просроченная задолженность».</li>
+        <li><strong>Отчёт:</strong> партнёр → договор → строки заказов с датой погашения, количеством дней, суммой и сальдо. Партнёры с нулевым сальдо в отчёт не попадают.</li>
+        <li><strong>Рассылка:</strong> по каждому пользователю из настройки формируется свой отчёт и уходит письмом с вложением Excel. Ошибки отправки пишутся в лог.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section id="report">
+    <div class="container">
+      <h2>Что в отчёте</h2>
+      <p class="section-sub">Реальный отчёт с тестовой базы: два раздела, десятки строк, отрицательные дни — это просрочка.</p>
+      <div class="shots reveal">
+        <figure class="shot">
+          <img src="img/work-053-01-report.png" width="946" height="802" alt="Отчёт «Задолженность клиентов»: просроченная дебиторская задолженность и график погашения с датами, количеством дней, суммой и сальдо" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Отчёт: просроченная задолженность и график погашения, по партнёру и договору, с днями и сальдо</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Шапка:</strong> дата формирования и менеджер, для которого построен отчёт — по нему видно, что файл адресный.</li>
+        <li><strong>Партнёр и договор:</strong> сначала партнёр с итоговым сальдо, внутри — договоры со своим сальдо, и только потом строки заказов.</li>
+        <li><strong>Строка заказа:</strong> объект расчётов, плановая дата погашения, количество дней до неё (минус — просрочка), сумма и сальдо по строке.</li>
+        <li><strong>Два раздела:</strong> «Просроченная дебиторская задолженность» и «График погашения дебиторской задолженности» — так менеджер сразу видит, где горит, а где плановые поступления.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="settings" class="section-alt">
+    <div class="container">
+      <h2>Настройка — три параметра</h2>
+      <p class="section-sub">Всё задаётся в справочнике констант: кто получает, за сколько дней и с какой даты смотреть расчёты.</p>
+      <div class="grid wide reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">👥</div>
+          <h3>Пользователи и адреса</h3>
+          <p>Список: менеджер — и его адрес почты. По этому списку строится персональный отчёт и уходит письмо.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">📆</div>
+          <h3>Дней задолженности</h3>
+          <p>Горизонт графика погашения: платежи в пределах N дней считаются «непросроченными» и попадают в график.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🗓</div>
+          <h3>Дата начала отчёта</h3>
+          <p>Отсечка по дате объектов расчётов: старые документы не тянутся в отчёт, если это не нужно.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">✉️</div>
+          <h3>Почтовая учётная запись</h3>
+          <p>Используется системная учётная запись почты 1С — та же, что для других рассылок из базы.</p>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:28px">
+        <strong>Ничего не нужно править в коде:</strong> новый менеджер — это новая строка в настройке; изменился горизонт графика — поменяли число дней.
+      </div>
+    </div>
+  </section>
+
+
+  <section id="modes">
+    <div class="container">
+      <h2>Два режима: вручную и по расписанию</h2>
+      <p class="section-sub">Обработка регистрируется как дополнительная обработка БСП и добавляет две команды.</p>
+      <div class="steps reveal">
+        <div class="step"><h3>Ручной режим</h3><p>Форма: пользователь, партнёр, дата начала отчёта, дней задолженности — «Сформировать» показывает отчёт на экране.</p></div>
+        <div class="step"><h3>Рассылка из формы</h3><p>Кнопка «Отправить по почте» формирует отчёты по всем пользователям из настройки и отправляет каждому его файл.</p></div>
+        <div class="step"><h3>По расписанию</h3><p>Команда «по расписанию» вызывается серверным методом — её можно поставить в регламентное задание.</p></div>
+        <div class="step"><h3>Журнал</h3><p>Каждый шаг пишется в файл: формирование отчёта, получатель, отправка письма, текст ошибки.</p></div>
+      </div>
+      <div class="callout" style="margin-top:28px">
+        <strong>Отчёт адресный:</strong> менеджер видит только своих партнёров — тех, у кого он указан основным менеджером. Один проход рассылки — по одному письму на каждого получателя из настройки.
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers" class="section-alt">
+    <div class="container">
+      <h2>Что даёт обработка</h2>
+      <p class="section-sub">Менеджеры получают задолженность по своим клиентам сами, а не через просьбу «сделай выгрузку».</p>
+      <div class="stats four reveal">
+        <div class="stat"><div class="num">3</div><div class="lbl">регистра расчётов — источники данных</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">раздела: просрочка и график</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">режима: форма и расписание</div></div>
+        <div class="stat"><div class="num">0</div><div class="lbl">правок конфигурации</div></div>
+      </div>
+      <div class="callout" style="margin-top:32px">
+        <strong>Что приходит в письме:</strong> файл Excel «ЗадолженностьКлиентов.xlsx» с отчётом по партнёрам менеджера. Копия файла сохраняется на диске сервера, а каждый шаг и каждая ошибка отправки фиксируются в журнале.
+      </div>
+    </div>
+  </section>
+
+
+  <section id="limits">
+    <div class="container">
+      <h2>Честно об ограничениях</h2>
+      <p class="section-sub">Чтобы не ждать от обработки лишнего.</p>
+      <ul class="ticks reveal">
+        <li><strong>Конфигурация:</strong> разработка опирается на регистры расчётов с клиентами и справочник настроек в «Управлении торговлей 11.4» / «Комплексной автоматизации 2». В других конфигурациях нужна адаптация.</li>
+        <li><strong>Настройки обязательны:</strong> список получателей, дней задолженности и дата начала отчёта хранятся в справочнике констант — без этих записей обработка работать не будет.</li>
+        <li><strong>Границы графиков:</strong> «непросроченное» — это платежи в пределах заданного числа дней. Что дальше — в отчёт не попадает.</li>
+        <li><strong>Просрочка — по кредиту:</strong> в просроченную задолженность попадают строки с плановой оплатой кредит и ненулевым сальдо; авансы и предоплата в этот раздел не выводятся.</li>
+        <li><strong>Сальдо:</strong> считается как долг клиента минус наш долг по строке. Партнёры с нулевым сальдо в отчёт не попадают.</li>
+        <li><strong>«Отправить по почте» — это рассылка всем:</strong> кнопка в форме формирует и отправляет отчёты по всем пользователям из настройки, а не только выбранному. Для одиночной проверки используйте «Сформировать».</li>
+        <li><strong>Почта:</strong> нужна настроенная системная учётная запись почты 1С; ошибки отправки попадают в журнал, но письмо при этом не уходит.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="try" class="section-alt">
+    <div class="container">
+      <h2>Как попробовать</h2>
+      <div class="steps reveal">
+        <div class="step"><h3>Копия базы</h3><p>Обработка внешняя: конфигурацию не меняет, снимается одной командой.</p></div>
+        <div class="step"><h3>Настройка</h3><p>Заполняем список менеджеров с адресами, дней задолженности и дату начала отчёта.</p></div>
+        <div class="step"><h3>Прогон и сверка</h3><p>Формируем отчёт, сверяем с данными расчётов на вашей базе и проверяем письмо на тестовом адресе.</p></div>
+      </div>
+      <div class="ai-cta reveal">
+        <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="btn">Обсудить внедрение</a>
+        <a href="works.html" class="btn btn-secondary">Все разработки</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Владимир — 1С-программист. Официальный партнёр 1С. Аутсорсинг и разработка на 1С. Стоимость часа — 2 500 ₽.
+    </div>
+  </footer>
+
+  <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="sticky-tg" aria-label="Написать в Telegram">✈️</a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+

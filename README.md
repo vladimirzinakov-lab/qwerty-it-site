@@ -23,6 +23,8 @@ works-auto-place-orders.html  разработка «Автоматическо�
                   заказов «к обеспечению», расчёт вариантов обеспечения, запись с проведением
 works-auto-reserve.html       разработка «Автоматическое резервирование по поступлению»: отбор по
                   приходному ордеру, приоритеты, типовое действие «Резервировать», журнал
+works-debt-report.html        разработка «Задолженность клиентов с рассылкой»: отчёт из регистров
+                  расчётов, просрочка и график погашения, персональные письма менеджерам
 team.html         «Команда под проект» (пирамида ролей, индексируется)
 404.html          страница «не найдено» (абсолютные пути, работает на любом URL)
 css/style.css     общие стили для всех страниц
@@ -39,7 +41,8 @@ img/              аватары ролей (512x512), og-image.jpg (1200x630), 
                   work-mcp-max-readonly.png / work-mcp-max-access.png — переписка с ботом в MAX,
                   work-011-1-form.png / work-011-1-pipeline.png — форма и схема работы обработки 011-1,
                   work-012-form.png / work-012-pipeline.png — форма и схема работы обработки 012,
-                  work-078-form.png / work-078-pipeline.png — форма и схема работы обработки 078
+                  work-078-form.png / work-078-pipeline.png — форма и схема работы обработки 078,
+                  work-053-01-report.png / work-053-01-pipeline.png — отчёт и схема работы обработки 053-01
 files/            файлы для скачивания: stock-forecast-example.xlsx (обезличенный пример отчёта),
                   stock-forecast-guide.xlsx (инструкция, 10 листов)
 tools/make-images.ps1  генератор og-image.jpg и favicon.png
@@ -56,6 +59,8 @@ tools/prepare-shots-012.ps1    скриншот формы обработки 01
 tools/make-work-012.ps1        схема работы обработки 012 (img/work-012-pipeline.png)
 tools/prepare-shots-078.ps1    скриншот формы обработки 078 («Автоматическое резервирование»)
 tools/make-work-078.ps1        схема работы обработки 078 (img/work-078-pipeline.png)
+tools/prepare-shots-053-01.ps1 скриншот отчёта обработки 053-01 («Задолженность клиентов»)
+tools/make-work-053-01.ps1     схема работы обработки 053-01 (img/work-053-01-pipeline.png)
 tools/indexnow.ps1    отправка URL в IndexNow (Яндекс, Bing, Seznam, Naver)
 tools/indexnow.json   host, ключ IndexNow, keyLocation, endpoint
 tools/make-avatars.ps1 нарезка квадратных аватаров ролей из исходных фото
@@ -65,7 +70,7 @@ tools/serve.js         локальный статический сервер б
 robots.txt        индексация + директива Sitemap
 sitemap.xml       карта сайта (главная, ai-agents.html, works.html, works-stock-forecast.html,
                   works-doc-workplace.html, works-mcp-max-bot.html, works-auto-close-orders.html,
-                  works-auto-place-orders.html, works-auto-reserve.html, team.html)
+                  works-auto-place-orders.html, works-auto-reserve.html, works-debt-report.html, team.html)
 CNAME             домен для GitHub Pages
 .nojekyll         отключает Jekyll: страницы отдаются как есть, без дублей URL без .html
 ```
