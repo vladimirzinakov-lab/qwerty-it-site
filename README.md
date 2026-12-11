@@ -13,6 +13,8 @@ ai-agents.html    «Школа AI-агентов для 1С»: навыки аг
 works.html        «Мои разработки»: принципы, карточки разработок, кому полезно, контакты
 works-stock-forecast.html  разработка «Коэффициент остатка + прогноз закупок»: как работает, отчёт,
                   цифры прогона, ограничения, скачивание примера и инструкции
+works-doc-workplace.html   разработка «Рабочее место: Обработка документов»: вкладки, действия,
+                  передача товаров между организациями, печать комплектом, ограничения
 team.html         «Команда под проект» (пирамида ролей, индексируется)
 404.html          страница «не найдено» (абсолютные пути, работает на любом URL)
 css/style.css     общие стили для всех страниц
@@ -21,13 +23,18 @@ img/              аватары ролей (512x512), og-image.jpg (1200x630), 
                   chatbot-max.png / chatbot-max-case.png — скриншоты работы AI-агента в MAX,
                   work-053-4-pipeline.png / work-053-4-report.png — иллюстрации страницы разработки,
                   work-053-4-report-real.jpg / work-053-4-window.png / work-053-4-form.png / work-053-4-email.jpg —
-                  скриншоты реального запуска обработки 053-4
+                  скриншоты реального запуска обработки 053-4,
+                  work-083-main.png / work-083-rows.png / work-083-actions.png / work-083-print.png /
+                  work-083-settings.png / work-083-statuses.png — скриншоты обработки 083
+                  «Рабочее место: Обработка документов»
 files/            файлы для скачивания: stock-forecast-example.xlsx (обезличенный пример отчёта),
                   stock-forecast-guide.xlsx (инструкция, 10 листов)
 tools/make-images.ps1  генератор og-image.jpg и favicon.png
 tools/make-work-images.ps1  схема работы обработки 053-4 (img/work-053-4-pipeline.png)
 tools/make-report-mock.ps1  макет отчёта на вымышленных данных (img/work-053-4-report.png)
 tools/prepare-shots.ps1 подготовка скриншотов обработки 053-4 из папки со скринами в img/
+tools/prepare-shots-083.ps1 подготовка скриншотов обработки 083 («Рабочее место: Обработка документов»)
+                  из папки со скринами в img/
 tools/indexnow.ps1    отправка URL в IndexNow (Яндекс, Bing, Seznam, Naver)
 tools/indexnow.json   host, ключ IndexNow, keyLocation, endpoint
 tools/make-avatars.ps1 нарезка квадратных аватаров ролей из исходных фото
@@ -35,7 +42,8 @@ tools/check.ps1        проверка ссылок, классов и служ
 tools/serve.js         локальный статический сервер без зависимостей
 <key>.txt          файл подтверждения IndexNow: содержит ключ, лежит в корне сайта
 robots.txt        индексация + директива Sitemap
-sitemap.xml       карта сайта (главная, ai-agents.html, works.html, works-stock-forecast.html, team.html)
+sitemap.xml       карта сайта (главная, ai-agents.html, works.html, works-stock-forecast.html,
+                  works-doc-workplace.html, team.html)
 CNAME             домен для GitHub Pages
 .nojekyll         отключает Jekyll: страницы отдаются как есть, без дублей URL без .html
 ```
