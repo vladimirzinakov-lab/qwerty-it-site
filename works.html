@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Мои разработки для 1С — обработки и отчёты | qwerty-it.ru</title>
-<meta name="description" content="Разработки для 1С, которые решают конкретные задачи бизнеса: анализ остатков и прогноз закупок с ИИ-комментариями, рабочее место для групповой отгрузки документов, отчёты и рассылка Excel на почту. Внешние обработки — без доработки конфигурации.">
-<meta name="keywords" content="разработки 1С, внешние обработки 1С, отчёты 1С, обработка закупки, анализ остатков 1С, ИИ в 1С, групповое проведение документов 1С, рабочее место отгрузки">
+<meta name="description" content="Разработки для 1С, которые решают конкретные задачи бизнеса: анализ остатков и прогноз закупок с ИИ-комментариями, рабочее место для групповой отгрузки документов, MCP-сервер с AI-доступом к данным базы и бот в MAX, отчёты и рассылка Excel. Без доработки конфигурации.">
+<meta name="keywords" content="разработки 1С, внешние обработки 1С, расширения 1С, отчёты 1С, обработка закупки, анализ остатков 1С, ИИ в 1С, групповое проведение документов 1С, рабочее место отгрузки, MCP сервер 1С, AI-агент 1С">
 <meta name="author" content="Владимир">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://qwerty-it.ru/works.html">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Мои разработки для 1С — обработки и отчёты">
-<meta property="og:description" content="Готовые внешние обработки для 1С: анализ остатков, прогноз закупок с ИИ, рабочее место для групповой отгрузки документов, отчёты Excel и рассылка на почту. Работают в вашей базе без доработки конфигурации.">
+<meta property="og:description" content="Готовые внешние обработки, расширения и интеграции для 1С: анализ остатков, прогноз закупок с ИИ, рабочее место для групповой отгрузки документов, MCP-сервер с AI-доступом к данным базы и бот в MAX. Работают без доработки конфигурации.">
 <meta property="og:url" content="https://qwerty-it.ru/works.html">
 <meta property="og:image" content="https://qwerty-it.ru/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Мои разработки для 1С">
-<meta name="twitter:description" content="Обработки и отчёты для 1С: остатки, прогноз закупок, ИИ-анализ, рассылка Excel.">
+<meta name="twitter:description" content="Обработки и расширения для 1С: остатки, прогноз закупок, ИИ-анализ, групповая отгрузка, MCP-сервер и бот в MAX.">
 <meta name="twitter:image" content="https://qwerty-it.ru/img/og-image.jpg">
 
 <!-- Favicon -->
@@ -40,7 +40,7 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Мои разработки для 1С",
-  "description": "Внешние обработки и отчёты для 1С: анализ остатков, прогноз закупок с ИИ-комментариями, рабочее место для групповой отгрузки документов, рассылка Excel на почту.",
+  "description": "Внешние обработки, расширения и интеграции для 1С: анализ остатков, прогноз закупок с ИИ-комментариями, рабочее место для групповой отгрузки документов, MCP-сервер с AI-доступом к данным базы, рассылка Excel на почту.",
   "url": "https://qwerty-it.ru/works.html",
   "isPartOf": {"@type": "WebSite", "name": "Владимир — 1С программист", "url": "https://qwerty-it.ru/"},
   "mainEntity": {
@@ -57,6 +57,12 @@
         "position": 2,
         "name": "Рабочее место: Обработка документов (групповая отгрузка)",
         "url": "https://qwerty-it.ru/works-doc-workplace.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "MCP-сервер для 1С и MAX-бот (AI-доступ к данным)",
+        "url": "https://qwerty-it.ru/works-mcp-max-bot.html"
       }
     ]
   }
@@ -93,8 +99,8 @@
   <header class="team-hero">
     <div class="container">
       <h1>Мои разработки <span>для 1С</span></h1>
-      <p>Не демо и не «на посмотреть»: обработки, которые работают в боевых базах и решают конкретную задачу — от анализа остатков до рассылки готового отчёта на почту.</p>
-      <div class="model-note">🧰 Внешние обработки: ставятся за 10 минут, конфигурацию менять не нужно</div>
+      <p>Не демо и не «на посмотреть»: обработки и расширения, которые работают в боевых базах и решают конкретную задачу — от анализа остатков до AI-доступа к данным базы.</p>
+      <div class="model-note">🧰 Внешние обработки и расширения: ставятся за 10 минут, конфигурацию менять не нужно</div>
     </div>
   </header>
 
@@ -128,6 +134,19 @@
           </ul>
           <div class="case-result"><strong>Результат:</strong> вместо пяти журналов и ручного «создать на основании» — один список на дату отгрузки: что уже создано, видно по индикаторам О · Р · Ф · П.</div>
           <a href="works-doc-workplace.html" class="case-more">Подробно о разработке →</a>
+        </article>
+        <article class="case reveal">
+          <div class="case-top"><span class="case-num">03</span><span class="case-tag">AI · Интеграция</span></div>
+          <h3>MCP-сервер для 1С и MAX-бот</h3>
+          <p>Расширение публикует HTTP-сервис по протоколу MCP: AI-ассистент читает метаданные, остатки, документы и отчёты прямо из базы — 94 инструмента. Сверху бот в мессенджере MAX: сотрудник спрашивает по-русски, бот отвечает по данным 1С и сверяет присланный Excel.</p>
+          <ul class="case-stack">
+            <li>1С:УТ 11.4</li>
+            <li>Расширение QW_MCP</li>
+            <li>MCP · JSON-RPC</li>
+            <li>Бот в MAX</li>
+          </ul>
+          <div class="case-result"><strong>Результат:</strong> ответ по базе без выгрузок и без правки конфигурации — агент работает под отдельным пользователем и только с разрешёнными инструментами.</div>
+          <a href="works-mcp-max-bot.html" class="case-more">Подробно о разработке →</a>
         </article>
       </div>
       <div class="callout" style="margin-top:32px">

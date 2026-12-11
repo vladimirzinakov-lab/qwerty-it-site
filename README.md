@@ -15,6 +15,8 @@ works-stock-forecast.html  разработка «Коэффициент ост�
                   цифры прогона, ограничения, скачивание примера и инструкции
 works-doc-workplace.html   разработка «Рабочее место: Обработка документов»: вкладки, действия,
                   передача товаров между организациями, печать комплектом, ограничения
+works-mcp-max-bot.html     разработка «MCP-сервер для 1С и MAX-бот»: протокол и публикация,
+                  94 инструмента, безопасность доступа, бот в MAX, скриншоты переписки
 team.html         «Команда под проект» (пирамида ролей, индексируется)
 404.html          страница «не найдено» (абсолютные пути, работает на любом URL)
 css/style.css     общие стили для всех страниц
@@ -26,7 +28,9 @@ img/              аватары ролей (512x512), og-image.jpg (1200x630), 
                   скриншоты реального запуска обработки 053-4,
                   work-083-main.png / work-083-rows.png / work-083-actions.png / work-083-print.png /
                   work-083-settings.png / work-083-statuses.png — скриншоты обработки 083
-                  «Рабочее место: Обработка документов»
+                  «Рабочее место: Обработка документов»,
+                  work-mcp-max-chat.jpg / work-mcp-max-greeting.png / work-mcp-max-reply.png /
+                  work-mcp-max-readonly.png / work-mcp-max-access.png — переписка с ботом в MAX
 files/            файлы для скачивания: stock-forecast-example.xlsx (обезличенный пример отчёта),
                   stock-forecast-guide.xlsx (инструкция, 10 листов)
 tools/make-images.ps1  генератор og-image.jpg и favicon.png
@@ -34,6 +38,8 @@ tools/make-work-images.ps1  схема работы обработки 053-4 (im
 tools/make-report-mock.ps1  макет отчёта на вымышленных данных (img/work-053-4-report.png)
 tools/prepare-shots.ps1 подготовка скриншотов обработки 053-4 из папки со скринами в img/
 tools/prepare-shots-083.ps1 подготовка скриншотов обработки 083 («Рабочее место: Обработка документов»)
+                  из папки со скринами в img/
+tools/prepare-shots-mcp.ps1 подготовка скриншотов бота в MAX («MCP-сервер для 1С и MAX-бот»)
                   из папки со скринами в img/
 tools/indexnow.ps1    отправка URL в IndexNow (Яндекс, Bing, Seznam, Naver)
 tools/indexnow.json   host, ключ IndexNow, keyLocation, endpoint
@@ -43,7 +49,7 @@ tools/serve.js         локальный статический сервер б
 <key>.txt          файл подтверждения IndexNow: содержит ключ, лежит в корне сайта
 robots.txt        индексация + директива Sitemap
 sitemap.xml       карта сайта (главная, ai-agents.html, works.html, works-stock-forecast.html,
-                  works-doc-workplace.html, team.html)
+                  works-doc-workplace.html, works-mcp-max-bot.html, team.html)
 CNAME             домен для GitHub Pages
 .nojekyll         отключает Jekyll: страницы отдаются как есть, без дублей URL без .html
 ```

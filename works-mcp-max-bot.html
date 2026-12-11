@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCP-сервер для 1С и MAX-бот: AI-доступ к данным базы | qwerty-it.ru</title>
+<meta name="description" content="Внедрение MCP-сервера для 1С:УТ 11.4: расширение QW_MCP, HTTP-сервис с JSON-RPC 2.0 и 94 инструментами — запросы, остатки, документы, отчёты, поиск дублей. Отдельный пользователь с минимальными правами и белый список инструментов. И MAX-бот, который отвечает сотрудникам по данным базы.">
+<meta name="keywords" content="MCP сервер 1С, AI-агент 1С, протокол MCP, Claude для 1С, Cursor 1С, MAX бот 1С, доступ ИИ к 1С, QW MCP Server, расширение 1С, HTTP-сервис 1С, УТ 11.4">
+<meta name="author" content="Владимир">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://qwerty-it.ru/works-mcp-max-bot.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="MCP-сервер для 1С и MAX-бот: AI-доступ к данным базы">
+<meta property="og:description" content="Расширение публикует HTTP-сервис по протоколу MCP: 94 инструмента, чтение по умолчанию, отдельный пользователь и белый список. Сверху — бот в MAX: сотрудник спрашивает по-русски и получает ответ по базе.">
+<meta property="og:url" content="https://qwerty-it.ru/works-mcp-max-bot.html">
+<meta property="og:image" content="https://qwerty-it.ru/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MCP-сервер для 1С и бот в мессенджере MAX — qwerty-it.ru">
+<meta property="og:site_name" content="Владимир — 1С программист">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MCP-сервер для 1С и MAX-бот">
+<meta name="twitter:description" content="AI-агент читает данные 1С через MCP: 94 инструмента, только чтение по умолчанию, белый список инструментов. Плюс бот в MAX для сотрудников.">
+<meta name="twitter:image" content="https://qwerty-it.ru/img/og-image.jpg">
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' font-family='Segoe UI,sans-serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle' dominant-baseline='middle'%3EВ%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta name="theme-color" content="#eef1f4">
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MCP-сервер для 1С + MAX-бот",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "1С:Предприятие 8.3 (8.3.20 и выше), 1С:Управление торговлей 11.4",
+  "description": "Расширение QW_MCP публикует HTTP-сервис mcp по протоколу MCP (JSON-RPC 2.0) с 94 инструментами для чтения и точечной записи данных 1С; клиентом выступает AI-ассистент или бот в мессенджере MAX.",
+  "url": "https://qwerty-it.ru/works-mcp-max-bot.html",
+  "softwareVersion": "6.2.8",
+  "author": {"@type": "Person", "name": "Владимир", "url": "https://qwerty-it.ru/"},
+  "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "2500", "description": "Разработка и сопровождение — 2 500 ₽/час"}
+}
+</script>
+</head>
+<body class="page-home">
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a href="tel:+79165609049" class="topbar-phone">📞 +7 (916) 560-90-49</a>
+      <span class="topbar-note">Звоните или пишите в мессенджер — на связи</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Основная навигация">
+      <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true">В</span> Владимир · 1С</a>
+      <button class="nav-toggle" type="button" aria-label="Меню" aria-controls="primary-nav" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="ai-agents.html">AI-агент</a></li>
+        <li><a href="index.html#services">Услуги</a></li>
+        <li><a href="works.html">Мои разработки</a></li>
+        <li><a href="index.html#cases">Кейсы</a></li>
+        <li><a href="index.html#about">Почему я</a></li>
+        <li><a href="index.html#steps">Как работаю</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li>
+      </ul>
+      <a href="index.html#contacts" class="nav-cta">Обсудить задачу</a>
+    </nav>
+  </header>
+
+  <header class="team-hero">
+    <div class="container">
+      <h1>MCP-сервер для 1С <span>и MAX-бот</span></h1>
+      <p>Расширение превращает базу 1С в источник данных для AI-агента: HTTP-сервис по протоколу MCP, 94 инструмента — от запросов и остатков до отчётов и поиска дублей. А сверху — бот в мессенджере MAX: сотрудник спрашивает по-русски и получает ответ по данным базы.</p>
+      <div class="tags" style="justify-content:center">
+        <span class="tag">1С:УТ 11.4</span>
+        <span class="tag">Расширение QW_MCP</span>
+        <span class="tag">MCP 2024-11-05</span>
+        <span class="tag">94 инструмента</span>
+        <span class="tag">Бот в MAX</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="problem">
+    <div class="container">
+      <h2>Почему это проблема</h2>
+      <p class="section-sub">Для AI-ассистента 1С — закрытый ящик: чтобы что-то узнать, нужен отчёт, выгрузка или программист.</p>
+      <div class="split reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🔒</div>
+          <h3>Как обычно</h3>
+          <p>Сотрудник спрашивает «сколько осталось», «что продавалось в марте», «сверь прайс поставщика» — и ждёт выгрузку. Данные живут в 1С, а ассистент — в чате, и между ними человек с Excel. Дать агенту доступ к базе страшно: вместе с чтением он получит запись, удаление и проведение документов.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🔌</div>
+          <h3>С MCP-сервером</h3>
+          <p>Расширение публикует узкий HTTP-сервис: агент видит только разрешённые инструменты, работает под отдельным пользователем с минимальными правами, а по умолчанию — только чтение. Вопрос можно задать словами, ответ приходит из базы, а не из вчерашней выгрузки.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section-alt">
+    <div class="container">
+      <h2>Как это работает</h2>
+      <p class="section-sub">Один сервис — много клиентов: IDE-ассистент, свой скрипт или бот в мессенджере.</p>
+      <ul class="ticks reveal">
+        <li><strong>Клиент:</strong> Claude, Cursor, собственный Node-скрипт или MAX-бот — подойдёт любой клиент, который умеет MCP или отправляет JSON-RPC по HTTP.</li>
+        <li><strong>Протокол:</strong> JSON-RPC 2.0, версия MCP 2024-11-05. <code>initialize</code> отвечает версией сервера, <code>tools/list</code> — 94 инструмента, <code>ping</code> — что сервис жив.</li>
+        <li><strong>HTTP-сервис:</strong> расширение <code>QW_MCP</code> (поставка QW MCP Server 6.2.8): сервис <code>mcp</code>, шаблон <code>/v1</code>, метод POST → «ОбработатьЗапрос». Адрес вида <code>https://сервер/база/hs/mcp/v1</code>.</li>
+        <li><strong>Публикация:</strong> IIS + ISAPI платформы 1С: приложение в сайте, <code>default.vrd</code> с публикацией расширений, права для пула приложений и каталога базы.</li>
+        <li><strong>Вход:</strong> Basic-аутентификация отдельным пользователем 1С; логин разбирается из заголовка <code>Authorization</code> и попадает в журнал запросов.</li>
+        <li><strong>Данные:</strong> всё считается запросами внутри 1С — метаданные, остатки, документы и отчёты читаются на месте, промежуточные выгрузки не нужны.</li>
+        <li><strong>Расширение, а не доработка:</strong> конфигурация остаётся типовой и на поддержке; режим совместимости расширения держится не выше режима конфигурации.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section id="tools">
+    <div class="container">
+      <h2>94 инструмента: что реально можно спросить</h2>
+      <p class="section-sub">Инструмент — это отдельный метод сервера со своей схемой аргументов. Ниже — то, чем пользуются на практике.</p>
+      <div class="grid wide reveal">
+        <div class="card"><div class="icon" aria-hidden="true">🔎</div><h3>Чтение данных</h3><p>Произвольный запрос на языке 1С, карточка объекта по UUID, поиск по наименованию и коду, список документов за период.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">📦</div><h3>Остатки и обороты</h3><p>Остатки по складам одним вызовом, топ-N по ресурсу регистра, остатки и обороты регистра бухгалтерии, записи регистров.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🔗</div><h3>Документы и связи</h3><p>Цепочка связанных документов в обе стороны, обозреватель влияния «что затронет проведение», незакрытые строки заказов, статус резервирования.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">📊</div><h3>Отчёты</h3><p>Список отчётов, их параметры и запуск настоящего типового отчёта на СКД — с группировками и ресурсами, а не только «запрос в таблицу».</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🧩</div><h3>Метаданные</h3><p>Дерево конфигурации, состав объекта, отпечаток конфигурации одной контрольной суммой — видно, менялась ли база.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🧹</div><h3>Качество данных</h3><p>Поиск дублей с процентом совпадения, проверка заполнения обязательных реквизитов без записи, проверка документа.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">👀</div><h3>Диагностика</h3><p>Журнал регистрации, блокировки, активные пользователи, права по объекту, информация о сервере и контуре.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">✍️</div><h3>Запись — по разрешению</h3><p>Создание и изменение объектов, заполнение на основании, проведение документов, установка реквизитов. Включается отдельно.</p></div>
+      </div>
+      <div class="callout" style="margin-top:28px">
+        <strong>Запись по умолчанию выключена:</strong> в пилоте агенту оставлены чтение и подсказки, а изменение карточек включается осознанно — с подтверждением и разбором того, что агент изменил.
+      </div>
+    </div>
+  </section>
+
+  <section id="max" class="section-alt">
+    <div class="container">
+      <h2>MAX-бот: тот же сервер, но в мессенджере</h2>
+      <p class="section-sub">Сотруднику не нужны ни Claude, ни Cursor: он пишет боту в MAX и получает ответ по базе обычным текстом.</p>
+      <div class="shots two reveal">
+        <figure class="shot">
+          <img src="img/work-mcp-max-chat.jpg" width="639" height="1135" alt="Окно MAX: бот QWERTY-IT разбирает присланный Excel-файл и перечисляет, что умеет по 1С:Управление торговлей 11.4 в режиме чтения" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Прислали xlsx — бот прочитал файл, посчитал позиции и сумму и честно перечислил границы доступа</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/work-mcp-max-greeting.png" width="645" height="669" alt="Приветствие бота в MAX: проверка остатков, поиск документов, продажи, сравнение с Excel и дата в системе" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Приветствие сразу объясняет, что можно спросить, и показывает дату в системе</figcaption>
+        </figure>
+      </div>
+      <div class="shots two reveal" style="margin-top:24px">
+        <figure class="shot">
+          <img src="img/work-mcp-max-readonly.png" width="549" height="250" alt="Ответ бота: остатки, документы за период, сверка файла с базой — всё доступно в режиме чтения" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Границы названы прямо в ответе: чтение — да, изменения — нет</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/work-mcp-max-reply.png" width="528" height="390" alt="Приветствие бота с подсказками: проверить остатки, найти документы, посмотреть продажи, проанализировать Excel" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Подсказки под формулировки: «проверить остатки», «найти документы», «проанализировать Excel»</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Файл на сверку:</strong> присылаете прайс или выгрузку в xlsx — бот читает файл, считает позиции, количество и сумму (в демо — 5 позиций, 977 единиц и 124 960 ₽) и спрашивает, что сверять с базой.</li>
+        <li><strong>Вопросы словами:</strong> остатки по товару или группе, документы за период, продажи и движение, поиск контрагента — без знания языка запросов и без отдельного окна 1С.</li>
+        <li><strong>Только чтение:</strong> бот прямо говорит, что работает без изменений, — это ограничение настройки, а не обещание.</li>
+        <li><strong>Понятный отказ:</strong> постороннему бот отвечает «это служебный ассистент, доступ к нему ограничен — обратитесь к администратору», а не молчит и не пытается «помочь».</li>
+        <li><strong>Один источник данных:</strong> бот и IDE-ассистент ходят в один и тот же MCP-сервис, поэтому отвечают по одинаковым правилам.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="security">
+    <div class="container">
+      <h2>Агент не получает больше, чем нужно</h2>
+      <p class="section-sub">Доступ к базе — самое опасное место в таких проектах, поэтому ограничения стоят на трёх уровнях: пользователь, права и список инструментов.</p>
+      <div class="split reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🚪</div>
+          <h3>Понятный отказ</h3>
+          <p>Бот не «универсальный помощник для всех»: у него есть список допущенных. Посторонний получает вежливый отказ и контакт администратора — без попыток угадать, что имелось в виду.</p>
+        </div>
+        <figure class="shot">
+          <img src="img/work-mcp-max-access.png" width="630" height="98" alt="Ответ бота в MAX постороннему пользователю: это служебный ассистент, доступ ограничен, обратитесь к администратору" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Ответ постороннему: доступ ограничен, обращения — к администратору</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Отдельный пользователь 1С:</strong> не администратор и не «пользователь по умолчанию», с непустым паролем; вход по Basic-аутентификации.</li>
+        <li><strong>Права по объектам:</strong> номенклатура — чтение, изменение и добавление; классификаторы (виды, упаковки, производители, страны) — только чтение; документы реализации и регистр цен агенту недоступны.</li>
+        <li><strong>Две неочевидные галочки:</strong> без чтения константы «Основной язык» падает проверка заполнения, без чтения плана обмена — запись карточки. Это выяснилось на прогоне и внесено в чек-лист приёмки.</li>
+        <li><strong>Белый список инструментов:</strong> выполнение кода, удаление объектов, импорт данных и проведение документов запрещены; остаётся чтение и точечная запись.</li>
+        <li><strong>Только HTTPS в рабочем контуре:</strong> Basic передаёт пароль в base64, поэтому HTTP допустим лишь на локальной публикации для теста и демонстрации.</li>
+        <li><strong>Аудит:</strong> каждый запрос пишется в лог — логин из заголовка, инструмент, длительность, маскирование секретов; плюс штатный журнал регистрации 1С.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="numbers" class="section-alt">
+    <div class="container">
+      <h2>Что даёт связка</h2>
+      <p class="section-sub">Один сервис на базе — и несколько каналов, через которые сотрудники получают данные без выгрузок.</p>
+      <div class="stats four reveal">
+        <div class="stat"><div class="num">94</div><div class="lbl">инструмента в сервисе</div></div>
+        <div class="stat"><div class="num">1</div><div class="lbl">HTTP-сервис на всю базу</div></div>
+        <div class="stat"><div class="num">0</div><div class="lbl">правок конфигурации</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">канала: AI-ассистент и MAX-бот</div></div>
+      </div>
+      <div class="callout" style="margin-top:32px">
+        <strong>Проверка приёмки:</strong> <code>initialize</code> отвечает версией сервера, <code>tools/list</code> — списком инструментов, <code>ping</code> — кодом 200. Дальше вызываются реальные методы: остатки, карточка объекта, запрос, отчёт.
+      </div>
+    </div>
+  </section>
+
+
+  <section id="limits">
+    <div class="container">
+      <h2>Честно об ограничениях</h2>
+      <p class="section-sub">Чтобы не ждать от связки лишнего.</p>
+      <ul class="ticks reveal">
+        <li><strong>Версия продукта:</strong> внедрялась поставка QW MCP Server 6.2.8. У неё есть дефект инструмента <code>get_list</code> на УТ 11.4 — выборки делаются запросом <code>execute_query</code>, а поиск по наименованию — <code>find_by_name</code>.</li>
+        <li><strong>Режим совместимости:</strong> расширение не может быть собрано с режимом выше, чем у конфигурации, — иначе платформа не даст его загрузить. Проверяется до установки.</li>
+        <li><strong>Запись — отдельное решение:</strong> у агента нет «прав по умолчанию». Запись включается точечно, с подтверждением владельца данных и разбором журнала.</li>
+        <li><strong>Ответы зависят от модели и промпта:</strong> MCP даёт данные, а формулировку задачи задаёт человек. Для сложных разрезов надёжнее типовой отчёт, а не свободный текст в запрос.</li>
+        <li><strong>Внешние сервисы:</strong> заполнение контрагента по ИНН работает через «1С:Контрагент» — нужна действующая подписка и интернет с сервера 1С.</li>
+        <li><strong>MAX-бот настроен на чтение:</strong> он отвечает, считает и сверяет файлы, но не создаёт документы. Это осознанное ограничение пилота, а не недоделка.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="try" class="section-alt">
+    <div class="container">
+      <h2>Как попробовать</h2>
+      <div class="steps reveal">
+        <div class="step"><h3>Копия базы</h3><p>Все работы идут на копии: конфигурация не меняется, расширение снимается одной командой.</p></div>
+        <div class="step"><h3>Установка и публикация</h3><p>Расширение, публикация на IIS, отдельный пользователь, белый список инструментов и приёмка <code>initialize</code> / <code>tools/list</code> / <code>ping</code>.</p></div>
+        <div class="step"><h3>Пилот</h3><p>20–50 карточек номенклатуры или один сценарий в MAX: считаем, что агент делает быстрее, и фиксируем правила доступа.</p></div>
+      </div>
+      <div class="ai-cta reveal">
+        <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="btn">Обсудить внедрение</a>
+        <a href="works.html" class="btn btn-secondary">Все разработки</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Владимир — 1С-программист. Официальный партнёр 1С. Аутсорсинг и разработка на 1С. Стоимость часа — 2 500 ₽.
+    </div>
+  </footer>
+
+  <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="sticky-tg" aria-label="Написать в Telegram">✈️</a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
