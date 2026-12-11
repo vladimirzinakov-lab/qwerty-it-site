@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Автоматическое размещение заказов клиента — обработка для 1С:УТ 11.4 | qwerty-it.ru</title>
+<meta name="description" content="Внешняя обработка для 1С:Управление торговлей 11.4: берёт заказы в статусе «К обеспечению» и состоянии «Готов к обеспечению» и заполняет по строкам варианты обеспечения штатным механизмом 1С — вместо ручного «Выполнить рекомендации» по каждому заказу. Вручную или по регламентному заданию.">
+<meta name="keywords" content="автоматическое размещение заказов клиента 1С, выполнить рекомендации пачкой, обеспечение заказов 1С, вариант обеспечения, УТ 11.4 обработка, дополнительная обработка БСП, регламентное задание 1С">
+<meta name="author" content="Владимир">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://qwerty-it.ru/works-auto-place-orders.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Автоматическое размещение заказов клиента — обработка для 1С:УТ 11.4">
+<meta property="og:description" content="Заказы «к обеспечению» обрабатываются пачкой: варианты обеспечения заполняются штатным расчётом 1С, документ записывается с проведением. Вручную или по расписанию.">
+<meta property="og:url" content="https://qwerty-it.ru/works-auto-place-orders.html">
+<meta property="og:image" content="https://qwerty-it.ru/img/work-012-pipeline.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="430">
+<meta property="og:image:alt" content="Схема работы обработки: отбор заказов, строки, расчёт обеспечения, запись, итог">
+<meta property="og:site_name" content="Владимир — 1С программист">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Автоматическое размещение заказов клиента для 1С">
+<meta name="twitter:description" content="Варианты обеспечения по строкам заказов заполняются штатным механизмом 1С — пачкой, с записью и проведением документов.">
+<meta name="twitter:image" content="https://qwerty-it.ru/img/work-012-pipeline.png">
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' font-family='Segoe UI,sans-serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle' dominant-baseline='middle'%3EВ%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta name="theme-color" content="#eef1f4">
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Автоматическое размещение заказов клиента",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "1С:Предприятие 8.3, 1С:Управление торговлей 11.4",
+  "description": "Внешняя обработка отбирает проведённые заказы клиента в статусе «К обеспечению» с состоянием «Готов к обеспечению» и заполняет по строкам варианты обеспечения штатным механизмом 1С, после чего записывает и проводит документы.",
+  "url": "https://qwerty-it.ru/works-auto-place-orders.html",
+  "softwareVersion": "1.0",
+  "author": {"@type": "Person", "name": "Владимир", "url": "https://qwerty-it.ru/"},
+  "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "2500", "description": "Разработка и сопровождение — 2 500 ₽/час"}
+}
+</script>
+</head>
+<body class="page-home">
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a href="tel:+79165609049" class="topbar-phone">📞 +7 (916) 560-90-49</a>
+      <span class="topbar-note">Звоните или пишите в мессенджер — на связи</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Основная навигация">
+      <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true">В</span> Владимир · 1С</a>
+      <button class="nav-toggle" type="button" aria-label="Меню" aria-controls="primary-nav" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="ai-agents.html">AI-агент</a></li>
+        <li><a href="index.html#services">Услуги</a></li>
+        <li><a href="works.html">Мои разработки</a></li>
+        <li><a href="index.html#cases">Кейсы</a></li>
+        <li><a href="index.html#about">Почему я</a></li>
+        <li><a href="index.html#steps">Как работаю</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li>
+      </ul>
+      <a href="index.html#contacts" class="nav-cta">Обсудить задачу</a>
+    </nav>
+  </header>
+
+  <header class="team-hero">
+    <div class="container">
+      <h1>Автоматическое размещение <span>заказов клиента</span></h1>
+      <p>Обработка проходит по заказам, которые ждут обеспечения, и заполняет по строкам варианты обеспечения штатным механизмом 1С — вместо ручного «Выполнить рекомендации» по каждому заказу. Вручную из формы или по регламентному заданию.</p>
+      <div class="tags" style="justify-content:center">
+        <span class="tag">1С:УТ 11.4</span>
+        <span class="tag">Внешняя обработка</span>
+        <span class="tag">Дополнительная обработка БСП</span>
+        <span class="tag">Регламентное задание</span>
+        <span class="tag">Обеспечение заказов</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="problem">
+    <div class="container">
+      <h2>Почему это проблема</h2>
+      <p class="section-sub">Пока по строкам заказа не заполнены варианты обеспечения, заказ не двигается дальше — и висит в ожидании.</p>
+      <div class="split reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🐢</div>
+          <h3>Как обычно</h3>
+          <p>Заказы стоят в статусе «К обеспечению» с состоянием «Готов к обеспечению». Чтобы двинуть заказ дальше, менеджер открывает его, запускает «Выполнить рекомендации», ждёт расчёт, проверяет строки — и повторяет то же самое для каждого следующего заказа. На десятках заказов это часы рутины, часть заказов так и остаётся в ожидании.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>С обработкой</h3>
+          <p>Собирается список заказов, которые ждут обеспечения, и обрабатывается пачкой: по строкам заполняются варианты обеспечения — тем же штатным расчётом, что и при ручном «Выполнить рекомендации». Документ записывается с проведением, заказ уходит из ожидания. Можно запускать по расписанию.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section-alt">
+    <div class="container">
+      <h2>Как это работает</h2>
+      <p class="section-sub">Один проход — пять шагов: от отбора заказов до записи с проведением.</p>
+      <div class="shots reveal">
+        <figure class="shot">
+          <img src="img/work-012-pipeline.png" width="1200" height="430" alt="Схема работы обработки: отбор заказов в статусе «К обеспечению», пропуск строк «Не требуется» и «Со склада», штатный расчёт обеспечения, запись с проведением, заказ уходит из «Готов к обеспечению»" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Отбор → строки → расчёт обеспечения → запись → итог: цикл выполняется одной обработкой</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Отбор:</strong> проведённые заказы клиента, дата которых попадает в окно, статус заказа «К обеспечению» и состояние «Готов к обеспечению» — то есть заказы, которые ждут обеспечения.</li>
+        <li><strong>Строки:</strong> из обработки исключаются строки с вариантом обеспечения «Не требуется» и «Со склада» — их обеспечивать не нужно. Остальные строки попадают в расчёт.</li>
+        <li><strong>Расчёт:</strong> вариант обеспечения считается штатным механизмом 1С — тем же, что работает в «Состоянии обеспечения заказов», поэтому результат совпадает с ручным.</li>
+        <li><strong>Запись:</strong> по строкам проставляются варианты «Отгрузить» и «Требуется», снимается запрет отгрузки частями, документ записывается с проведением.</li>
+        <li><strong>Итог:</strong> заказ перестаёт быть «Готов к обеспечению» и уходит в работу; если документ занят или не поддерживается — сообщение и запись в журнал регистрации, остальные заказы обрабатываются дальше.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section id="checks">
+    <div class="container">
+      <h2>Кого обработка берёт в работу</h2>
+      <p class="section-sub">Никаких «на глаз»: список заказов строится запросом по статусу, состоянию и дате.</p>
+      <div class="grid wide reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🗂</div>
+          <h3>Статус «К обеспечению»</h3>
+          <p>Заказ уже проведён, но решение по обеспечению не принято — обработка берёт именно такие документы.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">✅</div>
+          <h3>Состояние «Готов к обеспечению»</h3>
+          <p>Дополнительно проверяется состояние из регистра состояний заказа — заказы в других состояниях не попадают в список.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🚫</div>
+          <h3>Строки «не требуется» и «со склада»</h3>
+          <p>Такие строки обеспечивать не нужно: они пропускаются, чтобы расчёт не трогал позиции, которые и так закрыты.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">📦</div>
+          <h3>Что заполняется</h3>
+          <p>По остальным строкам проставляются варианты обеспечения «Отгрузить» и «Требуется» — так заказ понимает, что уходит со склада, а что нужно заказать.</p>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:28px">
+        <strong>Ручной выбор остаётся:</strong> в форме у каждого заказа есть галочка — можно оставить в работе только часть списка и не трогать остальные.
+      </div>
+    </div>
+  </section>
+
+  <section id="form" class="section-alt">
+    <div class="container">
+      <h2>Ручной режим: список до обработки</h2>
+      <p class="section-sub">Форма открывается из «Дополнительные отчеты и обработки»: период подставляется сам, список заказов собирается по кнопке.</p>
+      <div class="split reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🖱</div>
+          <h3>Порядок работы</h3>
+          <p>Проверяете период, нажимаете «Заполнить заказы», снимаете галочки с тех заказов, которые трогать не нужно, и нажимаете «Обработать». Если период не заполнен — обработка честно скажет: «Необходимо проверить заполнение периода».</p>
+        </div>
+        <figure class="shot">
+          <img src="img/work-012-form.png" width="714" height="305" alt="Форма обработки: период с 01.10.2026 по 11.12.2026, кнопки «Заполнить заказы» и «Обработать», список заказов клиента с галочками" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Форма: период, кнопки «Заполнить заказы» / «Обработать» и список заказов с галочками</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Период по умолчанию</strong> — последние 30 дней: сначала начало периода, потом конец текущего дня. Кнопка «Выбрать период» подставляет стандартный период из 1С.</li>
+        <li><strong>«Заполнить заказы»</strong> пересобирает список по текущему периоду — таблица очищается и заполняется заново.</li>
+        <li><strong>«Обработать»</strong> проходит по отмеченным заказам: по каждому считаются варианты обеспечения и документ записывается с проведением.</li>
+        <li><strong>Галочки «Выбран»</strong> решают, какие заказы попадут в этот проход: снятая галочка оставляет заказ в ожидании обеспечения.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section id="modes">
+    <div class="container">
+      <h2>Два режима: вручную и по расписанию</h2>
+      <p class="section-sub">Обработка регистрируется как дополнительная обработка БСП и добавляет две команды.</p>
+      <div class="steps reveal">
+        <div class="step"><h3>Открытие формы</h3><p>Команда «Автоматическое размещение заказов клиента»: смотрите список, снимаете галочки, обрабатываете выбранное.</p></div>
+        <div class="step"><h3>Серверный вызов</h3><p>Команда «Автоматическое размещение заказов клиента (авт)» ставится в регламентное задание — обработка работает без человека.</p></div>
+        <div class="step"><h3>Окно 30 дней</h3><p>В автоматическом режиме берутся заказы за последние 30 дней: свежие заказы попадают в обработку, старые не тянутся бесконечно.</p></div>
+        <div class="step"><h3>Безопасность данных</h3><p>Документ блокируется перед изменением: если заказ редактирует другой пользователь, обработка не станет «бороться» за него.</p></div>
+      </div>
+      <div class="callout" style="margin-top:28px">
+        <strong>Расчёт не переписан:</strong> обработка не считает обеспечение «по-своему» — она вызывает штатные методы 1С, поэтому результат совпадает с ручным «Выполнить рекомендации».
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers" class="section-alt">
+    <div class="container">
+      <h2>Что даёт обработка</h2>
+      <p class="section-sub">Рутина «открыть заказ — выполнить рекомендации — закрыть» уходит в прошлое.</p>
+      <div class="stats four reveal">
+        <div class="stat"><div class="num">30</div><div class="lbl">дней в окне отбора</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">режима: форма и расписание</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">варианта обеспечения: «Отгрузить», «Требуется»</div></div>
+        <div class="stat"><div class="num">0</div><div class="lbl">правок конфигурации</div></div>
+      </div>
+      <div class="callout" style="margin-top:32px">
+        <strong>Что происходит с заказом:</strong> варианты обеспечения проставлены по строкам, документ проведён — заказ уходит из состояния «Готов к обеспечению» и попадает в дальнейшую работу склада и снабжения.
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="container">
+      <h2>Честно об ограничениях</h2>
+      <p class="section-sub">Чтобы не ждать от обработки лишнего.</p>
+      <ul class="ticks reveal">
+        <li><strong>Конфигурация:</strong> разработка опирается на механизм «Состояние обеспечения заказов» в «Управлении торговлей 11.4» — статусы заказов, состояния и варианты обеспечения. В других конфигурациях её нужно адаптировать.</li>
+        <li><strong>Только «Готов к обеспечению»:</strong> заказы в других статусах и состояниях в список не попадают — обработка не подменяет собой весь цикл заказа.</li>
+        <li><strong>Не создаёт заказы поставщику:</strong> она только заполняет варианты обеспечения по строкам. Дальше снабжение работает штатно.</li>
+        <li><strong>Занятый документ пропускается:</strong> если заказ редактируется другим пользователем, обработка сообщает об этом и пишет ошибку в журнал регистрации, не пытаясь записать документ.</li>
+        <li><strong>Нужны права:</strong> обработка пишет и проводит документы, поэтому регистрируется без безопасного режима — доступ выдаётся тем, кто вправе менять заказы.</li>
+        <li><strong>Первый запуск — на копии:</strong> список заказов зависит от того, как в базе ведутся статусы и состояния, поэтому логику стоит проверить на копии.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="try" class="section-alt">
+    <div class="container">
+      <h2>Как попробовать</h2>
+      <div class="steps reveal">
+        <div class="step"><h3>Копия базы</h3><p>Обработка внешняя: конфигурацию не меняет, снимается одной командой.</p></div>
+        <div class="step"><h3>Список заказов</h3><p>Открываем форму, проверяем период и список: какие заказы попали в «Готов к обеспечению» и почему.</p></div>
+        <div class="step"><h3>Обработка и сверка</h3><p>Обрабатываем на копии и смотрим результат: варианты обеспечения по строкам, проведение, записи в журнале регистрации.</p></div>
+      </div>
+      <div class="ai-cta reveal">
+        <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="btn">Обсудить внедрение</a>
+        <a href="works.html" class="btn btn-secondary">Все разработки</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Владимир — 1С-программист. Официальный партнёр 1С. Аутсорсинг и разработка на 1С. Стоимость часа — 2 500 ₽.
+    </div>
+  </footer>
+
+  <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="sticky-tg" aria-label="Написать в Telegram">✈️</a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+

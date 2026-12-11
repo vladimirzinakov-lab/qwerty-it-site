@@ -19,6 +19,8 @@ works-mcp-max-bot.html     разработка «MCP-сервер для 1С и
                   94 инструмента, безопасность доступа, бот в MAX, скриншоты переписки
 works-auto-close-orders.html  разработка «Автоматическое закрытие заказов клиента»: окно дат,
                   проверка документов-оснований, правила отсечек, лог и два режима запуска
+works-auto-place-orders.html  разработка «Автоматическое размещение заказов клиента»: отбор
+                  заказов «к обеспечению», расчёт вариантов обеспечения, запись с проведением
 team.html         «Команда под проект» (пирамида ролей, индексируется)
 404.html          страница «не найдено» (абсолютные пути, работает на любом URL)
 css/style.css     общие стили для всех страниц
@@ -33,7 +35,8 @@ img/              аватары ролей (512x512), og-image.jpg (1200x630), 
                   «Рабочее место: Обработка документов»,
                   work-mcp-max-chat.jpg / work-mcp-max-greeting.png / work-mcp-max-reply.png /
                   work-mcp-max-readonly.png / work-mcp-max-access.png — переписка с ботом в MAX,
-                  work-011-1-form.png / work-011-1-pipeline.png — форма и схема работы обработки 011-1
+                  work-011-1-form.png / work-011-1-pipeline.png — форма и схема работы обработки 011-1,
+                  work-012-form.png / work-012-pipeline.png — форма и схема работы обработки 012
 files/            файлы для скачивания: stock-forecast-example.xlsx (обезличенный пример отчёта),
                   stock-forecast-guide.xlsx (инструкция, 10 листов)
 tools/make-images.ps1  генератор og-image.jpg и favicon.png
@@ -46,6 +49,8 @@ tools/prepare-shots-mcp.ps1 подготовка скриншотов бота �
                   из папки со скринами в img/
 tools/prepare-shots-011-1.ps1  скриншот формы обработки 011-1 («Автоматическое закрытие заказов клиента»)
 tools/make-work-011-1.ps1      схема работы обработки 011-1 (img/work-011-1-pipeline.png)
+tools/prepare-shots-012.ps1    скриншот формы обработки 012 («Автоматическое размещение заказов клиента»)
+tools/make-work-012.ps1        схема работы обработки 012 (img/work-012-pipeline.png)
 tools/indexnow.ps1    отправка URL в IndexNow (Яндекс, Bing, Seznam, Naver)
 tools/indexnow.json   host, ключ IndexNow, keyLocation, endpoint
 tools/make-avatars.ps1 нарезка квадратных аватаров ролей из исходных фото
@@ -54,7 +59,8 @@ tools/serve.js         локальный статический сервер б
 <key>.txt          файл подтверждения IndexNow: содержит ключ, лежит в корне сайта
 robots.txt        индексация + директива Sitemap
 sitemap.xml       карта сайта (главная, ai-agents.html, works.html, works-stock-forecast.html,
-                  works-doc-workplace.html, works-mcp-max-bot.html, works-auto-close-orders.html, team.html)
+                  works-doc-workplace.html, works-mcp-max-bot.html, works-auto-close-orders.html,
+                  works-auto-place-orders.html, team.html)
 CNAME             домен для GitHub Pages
 .nojekyll         отключает Jekyll: страницы отдаются как есть, без дублей URL без .html
 ```
