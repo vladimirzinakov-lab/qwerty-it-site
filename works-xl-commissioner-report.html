@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Загрузка XL отчёта комиссионера (маркетплейсы) — обработка для 1С | qwerty-it.ru</title>
+<meta name="description" content="Внешняя обработка для 1С: читает отчёт комиссионера маркетплейса из Excel, сопоставляет артикулы с номенклатурой, заказы — по номеру маркетплейса, находит проведённые реализации с ценами, разбирает наборы на комплектующие, учитывает возвраты и создаёт документ «Отчет комиссионера».">
+<meta name="keywords" content="отчет комиссионера 1С загрузка из Excel, маркетплейс Ozon отчет, загрузка отчета комиссионера, сопоставление артикулов 1С, реализация на комиссию, наборы комплектующие, УТ 11.4 обработка, КА 2, дополнительная обработка БСП">
+<meta name="author" content="Владимир">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://qwerty-it.ru/works-xl-commissioner-report.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Загрузка XL отчёта комиссионера — обработка для 1С">
+<meta property="og:description" content="Excel маркетплейса → итоговая таблица → документ «Отчет комиссионера»: сопоставление по артикулу, реализация по номеру заказа, наборы на комплектующие, возвраты и подсветка расхождений цен.">
+<meta property="og:url" content="https://qwerty-it.ru/works-xl-commissioner-report.html">
+<meta property="og:image" content="https://qwerty-it.ru/img/work-034-07-pipeline.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="430">
+<meta property="og:image:alt" content="Схема работы обработки: файл XLSX, загрузка, итоговая таблица, проверка, документ">
+<meta property="og:site_name" content="Владимир — 1С программист">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Загрузка XL отчёта комиссионера для 1С">
+<meta name="twitter:description" content="Отчёт маркетплейса из Excel превращается в документ «Отчет комиссионера» — с сопоставлением реализаций, наборов и возвратов.">
+<meta name="twitter:image" content="https://qwerty-it.ru/img/work-034-07-pipeline.png">
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' font-family='Segoe UI,sans-serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle' dominant-baseline='middle'%3EВ%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta name="theme-color" content="#eef1f4">
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Загрузка XL Отчет комиссионера",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "1С:Предприятие 8.3, 1С:Комплексная автоматизация 2 / 1С:Управление торговлей 11.4",
+  "description": "Внешняя обработка загружает отчёт комиссионера маркетплейса из Excel, сопоставляет строки с номенклатурой, заказами клиентов и проведёнными реализациями, разбирает наборы на комплектующие, учитывает возвраты, подсвечивает расхождения цен и создаёт документ «Отчет комиссионера».",
+  "url": "https://qwerty-it.ru/works-xl-commissioner-report.html",
+  "softwareVersion": "1.0",
+  "author": {"@type": "Person", "name": "Владимир", "url": "https://qwerty-it.ru/"},
+  "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "2500", "description": "Разработка и сопровождение — 2 500 ₽/час"}
+}
+</script>
+</head>
+<body class="page-home">
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a href="tel:+79165609049" class="topbar-phone">📞 +7 (916) 560-90-49</a>
+      <span class="topbar-note">Звоните или пишите в мессенджер — на связи</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Основная навигация">
+      <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true">В</span> Владимир · 1С</a>
+      <button class="nav-toggle" type="button" aria-label="Меню" aria-controls="primary-nav" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="ai-agents.html">AI-агент</a></li>
+        <li><a href="index.html#services">Услуги</a></li>
+        <li><a href="works.html">Мои разработки</a></li>
+        <li><a href="index.html#about">Почему я</a></li>
+        <li><a href="index.html#steps">Как работаю</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li>
+      </ul>
+      <a href="index.html#contacts" class="nav-cta">Обсудить задачу</a>
+    </nav>
+  </header>
+
+  <header class="team-hero">
+    <div class="container">
+      <h1>Загрузка XL <span>отчёта комиссионера</span></h1>
+      <p>Отчёт маркетплейса загружается из Excel, сопоставляется с номенклатурой, заказами и проведёнными реализациями в 1С — и превращается в документ «Отчет комиссионера». Три вкладки: исходные данные, загрузка, итоговая таблица.</p>
+      <div class="tags" style="justify-content:center">
+        <span class="tag">1С:КА 2 / УТ 11.4</span>
+        <span class="tag">Внешняя обработка</span>
+        <span class="tag">Дополнительная обработка БСП</span>
+        <span class="tag">Excel → 1С</span>
+        <span class="tag">Версия 1.0</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="problem">
+    <div class="container">
+      <h2>Почему это проблема</h2>
+      <p class="section-sub">Отчёт маркетплейса — это сотни строк Excel, которые нужно разложить по номенклатуре, реализациям и возвратам.</p>
+      <div class="split reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">📋</div>
+          <h3>Как обычно</h3>
+          <p>Каждая позиция отчёта переносится в 1С руками: найти номенклатуру по артикулу, разложить набор на комплектующие, найти заказ и реализацию, сверить цену, вычесть возврат. На сотнях строк это часы работы и гарантированные расхождения — а данные уходят в документ без привязки к реализациям.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">📥</div>
+          <h3>С обработкой</h3>
+          <p>Файл читается как есть — с нужной строки и по указанным колонкам. Артикулы сопоставляются с номенклатурой, по номеру заказа маркетплейса находится заказ клиента и проведённая реализация с видом цены и ценой, наборы разбираются на комплектующие, возвраты уменьшают количество и суммы. Расхождения цен подсвечиваются.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section-alt">
+    <div class="container">
+      <h2>Как это работает</h2>
+      <p class="section-sub">Пять шагов: от файла маркетплейса до готового документа.</p>
+      <div class="shots reveal">
+        <figure class="shot">
+          <img src="img/work-034-07-pipeline.png" width="1200" height="430" alt="Схема работы обработки: файл XLSX, загрузка с соответствиями колонок, итоговая таблица с наборами и реализациями, проверка, документ «Отчет комиссионера»" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Файл → загрузка → итоговая таблица → проверка → документ: весь цикл в одном окне</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Файл:</strong> отчёт маркетплейса в Excel читается как табличный документ, начиная со строки, указанной в настройках — шапки и служебные строки пропускаются.</li>
+        <li><strong>Загрузка:</strong> каждой колонке файла ставится в соответствие поле 1С; для поиска товара выбирается реквизит — например, артикул.</li>
+        <li><strong>Итоговая таблица:</strong> наборы раскладываются на комплектующие, по номеру заказа маркетплейса подбирается заказ клиента, по заказу и номенклатуре — проведённая реализация с ценой.</li>
+        <li><strong>Проверка:</strong> расхождения цен подсвечиваются, возвраты пересчитываются, спорные строки видны до создания документа.</li>
+        <li><strong>Документ:</strong> «Отчет комиссионера» заполняется по отмеченным строкам, записывается и проводится.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section id="tabs">
+    <div class="container">
+      <h2>Три вкладки — три шага</h2>
+      <p class="section-sub">Каждая вкладка — свой этап: настройка соответствий, чтение файла и сборка итоговой таблицы.</p>
+      <div class="grid wide reveal">
+        <div class="card">
+          <div class="icon" aria-hidden="true">⚙️</div>
+          <h3>Исходные данные</h3>
+          <p>Комиссионер, организация, договор, соглашение, налогообложение НДС и способ расчёта вознаграждения; поле поиска товара в 1С, начальная строка файла и соответствие колонок Excel полям 1С.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">📄</div>
+          <h3>Загрузка</h3>
+          <p>Путь к файлу и кнопка «Загрузить»: строки отчёта появляются в таблице с артикулом, номенклатурой, количеством и ценами — сразу видно, что сопоставилось.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🧮</div>
+          <h3>Итоговая таблица</h3>
+          <p>Продажи и возвраты по строкам, галочки «К переносу», проверка ошибок и создание документа «Отчет комиссионера».</p>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:28px">
+        <strong>Настройки сохраняются:</strong> профиль соответствий (например, «ОЗОН») запоминается в базе — при следующем отчёте кнопка «Восстановить настройки» вернёт все параметры, включая номера колонок.
+      </div>
+    </div>
+  </section>
+
+  <section id="settings" class="section-alt">
+    <div class="container">
+      <h2>Настройка под формат маркетплейса</h2>
+      <p class="section-sub">Слева — параметры документа и поиска, справа — какие колонки файла брать: загружается один раз, дальше по профилю.</p>
+      <div class="shots two reveal">
+        <figure class="shot">
+          <img src="img/work-034-07-source.png" width="888" height="730" alt="Вкладка «Исходные данные»: комиссионер, организация, договор, соглашение, налогообложение НДС, поле поиска товара, начальная строка и соответствие полей 1С колонкам Excel" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Исходные данные: параметры документа, поиск товара, 11 соответствий колонок</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/work-034-07-load.png" width="1100" height="854" alt="Вкладка «Загрузка»: путь к файлу, кнопка «Загрузить», таблица строк с артикулом, номенклатурой, количеством и ценами, предупреждения по строкам" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Загрузка: путь к файлу, таблица строк и статусы сопоставления</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>11 соответствий:</strong> артикул, номенклатура, количество, цена комитента, цена продажи, сумма продажи, сумма вознаграждения, номер заказа маркетплейса, количество возврат, цена продажи возврат, сумма вознаграждения возврат.</li>
+        <li><strong>Начальная строка:</strong> указывается, с какой строки начинается таблица данных — шапка отчёта не мешает загрузке.</li>
+        <li><strong>Проверка перед загрузкой:</strong> если не заполнено обязательное поле, обработка не начнёт чтение и подсветит именно его — «Не заполнено поле …».</li>
+        <li><strong>Статусы строк:</strong> сопоставленные и предупреждённые строки отмечены значками, чтобы проблемы было видно до формирования итогов.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="final">
+    <div class="container">
+      <h2>Итоговая таблица: видно всё до документа</h2>
+      <p class="section-sub">Продажи и возвраты в одной таблице: количество, цена комитента, цена продажи и суммы по каждой строке.</p>
+      <div class="shots reveal">
+        <figure class="shot">
+          <img src="img/work-034-07-final.jpg" width="1200" height="718" alt="Вкладка «Итоговая таблица»: строки с номерами из файла, артикулом, номенклатурой, блок «Продажи» и блок «Возврат», галочки «К переносу»" loading="lazy" decoding="async">
+          <figcaption class="shot-cap">Итоговая таблица: продажи и возвраты по строкам, галочки «К переносу» и кнопка «Проверен»</figcaption>
+        </figure>
+      </div>
+      <ul class="ticks reveal" style="margin-top:28px">
+        <li><strong>Наборы на комплектующие:</strong> строка набора раскладывается на составляющие по вариантам комплектации номенклатуры — количество пересчитывается на каждую комплектующую.</li>
+        <li><strong>Реализация и цена:</strong> по номеру заказа маркетплейса находится заказ клиента, по заказу и номенклатуре — проведённая реализация; из неё берутся вид цены и цена.</li>
+        <li><strong>Расхождения подсвечиваются:</strong> если цена комитента из отчёта не совпадает с ценой в реализации, строка выделяется цветом — её видно до переноса.</li>
+        <li><strong>Возвраты:</strong> количество, цена и сумма вознаграждения возврата уменьшают строку; если продажи в текущем периоде не было, строка остаётся возвратом.</li>
+        <li><strong>Суммы:</strong> цена продажи и вознаграждение распределяются между комплектующими пропорционально цене комитента, а последняя строка корректируется — итог сходится с отчётом маркетплейса.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="document" class="section-alt">
+    <div class="container">
+      <h2>Проверка и документ</h2>
+      <p class="section-sub">Перед созданием документа обработка проверяет строки и спрашивает, что делать с ошибками.</p>
+      <div class="steps reveal">
+        <div class="step"><h3>Галочки «К переносу»</h3><p>В документ попадают только отмеченные строки — лишнее можно снять, спорное оставить на следующий раз.</p></div>
+        <div class="step"><h3>Кнопка «Проверен»</h3><p>Если в таблице есть строки с ошибками, обработка спросит: «Есть строки с ошибками. Игнорировать ошибки и продолжить?»</p></div>
+        <div class="step"><h3>Создание документа</h3><p>«Отчет комиссионера» заполняется по отмеченным строкам с ненулевым количеством: организация, комиссионер, договор, соглашение, НДС, вознаграждение, ответственные лица.</p></div>
+        <div class="step"><h3>Запись и проведение</h3><p>Документ записывается и проводится; если что-то не прошло — сообщение об ошибке записи или проведения.</p></div>
+      </div>
+      <div class="callout" style="margin-top:28px">
+        <strong>Защита от повторов:</strong> по строкам артикулов считается контрольная сумма файла и сохраняется в комментарии документа. Тот же файл второй раз не загрузится — обработка сообщит: «Документ ранее был создан».
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="container">
+      <h2>Что даёт обработка</h2>
+      <p class="section-sub">Ручной перенос сотен строк заменяется загрузкой файла и проверкой итоговой таблицы.</p>
+      <div class="stats four reveal">
+        <div class="stat"><div class="num">3</div><div class="lbl">вкладки: настройка, загрузка, итог</div></div>
+        <div class="stat"><div class="num">11</div><div class="lbl">соответствий колонок файла</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">проверки: до и после итоговой таблицы</div></div>
+        <div class="stat"><div class="num">1</div><div class="lbl">документ «Отчет комиссионера» на выходе</div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="limits" class="section-alt">
+    <div class="container">
+      <h2>Честно об ограничениях</h2>
+      <p class="section-sub">Чтобы не ждать от обработки лишнего.</p>
+      <ul class="ticks reveal">
+        <li><strong>Формат файла:</strong> обработка не угадывает структуру — под каждый маркетплейс один раз задаются соответствия колонок и начальная строка, дальше они сохраняются в профиле.</li>
+        <li><strong>Артикул должен совпадать:</strong> поиск идёт по выбранному полю 1С; если артикул в файле отличается от базы, строка не сопоставится — такие места видны по статусам ещё на вкладке «Загрузка».</li>
+        <li><strong>Нужна проведённая реализация:</strong> цена и вид цены берутся из реализации, оформленной на комиссию по этому заказу; если реализации нет — строка уйдёт с предупреждением.</li>
+        <li><strong>Наборы:</strong> раскладка на комплектующие работает по вариантам комплектации номенклатуры; если вариант не заведён, набор останется одной строкой.</li>
+        <li><strong>Повторная загрузка:</strong> защита построена на контрольной сумме строк артикулов — файл с тем же набором артикулов второй раз документ не создаст.</li>
+        <li><strong>Нужны права:</strong> обработка создаёт и проводит документы, поэтому регистрируется без безопасного режима.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="try">
+    <div class="container">
+      <h2>Как попробовать</h2>
+      <div class="steps reveal">
+        <div class="step"><h3>Копия базы</h3><p>Обработка внешняя: конфигурацию не меняет, снимается одной командой.</p></div>
+        <div class="step"><h3>Один реальный отчёт</h3><p>Настраиваем соответствия колонок на вашем файле маркетплейса и загружаем его на копии базы.</p></div>
+        <div class="step"><h3>Сверка итогов</h3><p>Смотрим итоговую таблицу, расхождения цен и суммы, создаём документ и сверяем с отчётом маркетплейса.</p></div>
+      </div>
+      <div class="ai-cta reveal">
+        <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="btn">Обсудить внедрение</a>
+        <a href="works.html" class="btn btn-secondary">Все разработки</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Владимир — 1С-программист. Официальный партнёр 1С. Аутсорсинг и разработка на 1С. Стоимость часа — 2 500 ₽.
+    </div>
+  </footer>
+
+  <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="sticky-tg" aria-label="Написать в Telegram">✈️</a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
