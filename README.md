@@ -158,6 +158,7 @@ powershell -NoProfile -Command "Get-Content -LiteralPath tools\make-images.ps1 -
 - Локальные фото (`img/*.jpg`) вместо внешнего хотлинка Unsplash; `width`/`height` + `loading="lazy"` + `decoding="async"`.
 - Общий `css/style.css` для всех страниц — стили больше не дублируются.
 - Доступность: `aria-label` у навигации, `aria-controls`/`aria-expanded` у бургера, `aria-current="page"` у активного пункта, `aria-hidden` у декоративных emoji, закрытие меню по Esc.
+- SEO: заголовки ≤65 символов и описания ≤160 символов; хлебные крошки (видимые + `BreadcrumbList`) на всех страницах, кроме главной и 404; блок «Другие разработки» перелинковывает страницы между собой; `max-image-preview:large, max-snippet:-1` в `meta robots`; `image` и `inLanguage` в JSON-LD обработок.
 - Одна и та же навигация на всех страницах; `team.html` открыт для индексации (`index, follow`, canonical, включён в `sitemap.xml`, не закрыт в `robots.txt`).
 - Кейсы на главной убраны: разработки живут в разделе `works.html` («Мои разработки») и на отдельных страницах.
 - HTTPS принудительный, все страницы и ассеты отдаются по `https://`.

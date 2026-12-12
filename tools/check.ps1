@@ -112,7 +112,7 @@ foreach ($file in $htmlFiles) {
   }
 
   if ($name -ne '404.html') {
-    if ($stripped -match '<meta name="robots" content="index, follow">') { Add-Ok "$name — открыт для индексации" } else { Add-Error "$name — нет meta robots index, follow" }
+    if ($stripped -match '<meta name="robots" content="index, follow') { Add-Ok "$name — открыт для индексации" } else { Add-Error "$name — нет meta robots index, follow" }
   }
 
   Add-Ok "$name — проверен"

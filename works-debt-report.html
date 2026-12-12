@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Отчёт «Задолженность клиентов» с рассылкой менеджерам — обработка для 1С | qwerty-it.ru</title>
-<meta name="description" content="Внешняя обработка для 1С: собирает дебиторскую задолженность из регистров расчётов, делит её на просроченную и график погашения, строит отчёт по партнёрам и договорам и рассылает каждому менеджеру его файл Excel — вручную или по расписанию.">
+<title>Задолженность клиентов в 1С — отчёт с рассылкой | qwerty-it.ru</title>
+<meta name="description" content="Внешняя обработка для 1С: дебиторская задолженность из регистров расчётов, просрочка и график погашения, отчёт по партнёрам и рассылка Excel менеджерам.">
 <meta name="keywords" content="отчет задолженность клиентов 1С, дебиторская задолженность рассылка, расчеты с клиентами по срокам, просроченная задолженность отчет, рассылка Excel менеджерам, УТ 11.4 обработка, КА 2, дополнительная обработка БСП">
 <meta name="author" content="Владимир">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://qwerty-it.ru/works-debt-report.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Отчёт «Задолженность клиентов» с рассылкой менеджерам">
+<meta property="og:title" content="Задолженность клиентов в 1С — отчёт с рассылкой">
 <meta property="og:description" content="Просроченная задолженность и график погашения по партнёрам и договорам; каждый менеджер получает свой файл Excel на почту — вручную или по расписанию.">
 <meta property="og:url" content="https://qwerty-it.ru/works-debt-report.html">
 <meta property="og:image" content="https://qwerty-it.ru/img/work-053-01-pipeline.png">
@@ -44,9 +44,24 @@
   "operatingSystem": "1С:Предприятие 8.3, 1С:Управление торговлей 11.4 / 1С:Комплексная автоматизация 2",
   "description": "Внешняя обработка формирует отчёт по дебиторской задолженности из регистров расчётов с клиентами: просроченная задолженность и график погашения по партнёрам, договорам и заказам, с днями просрочки и сальдо; рассылает Excel каждому менеджеру по его партнёрам.",
   "url": "https://qwerty-it.ru/works-debt-report.html",
+  "image": "https://qwerty-it.ru/img/work-053-01-pipeline.png",
+  "inLanguage": "ru-RU",
   "softwareVersion": "1.0.0.1",
   "author": {"@type": "Person", "name": "Владимир", "url": "https://qwerty-it.ru/"},
   "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "2500", "description": "Разработка и сопровождение — 2 500 ₽/час"}
+}
+</script>
+
+<!-- JSON-LD: хлебные крошки -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://qwerty-it.ru/"},
+    {"@type": "ListItem", "position": 2, "name": "Мои разработки", "item": "https://qwerty-it.ru/works.html"},
+    {"@type": "ListItem", "position": 3, "name": "Задолженность клиентов с рассылкой менеджерам", "item": "https://qwerty-it.ru/works-debt-report.html"}
+  ]
 }
 </script>
 </head>
@@ -78,6 +93,13 @@
 
   <header class="team-hero">
     <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span aria-hidden="true">›</span>
+        <a href="works.html">Мои разработки</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Задолженность клиентов с рассылкой менеджерам</span>
+      </nav>
       <h1>Задолженность клиентов <span>с рассылкой менеджерам</span></h1>
       <p>Обработка собирает дебиторскую задолженность из регистров расчётов, делит её на просроченную и график погашения, строит отчёт по партнёрам, договорам и заказам — и рассылает каждому менеджеру его файл Excel. Вручную из формы или по расписанию.</p>
       <div class="tags" style="justify-content:center">
@@ -243,6 +265,18 @@
         <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="btn">Обсудить внедрение</a>
         <a href="works.html" class="btn btn-secondary">Все разработки</a>
       </div>
+    </div>
+  </section>
+
+  <section id="related">
+    <div class="container">
+      <h2>Другие разработки</h2>
+      <p class="section-sub">Похожие задачи — обработки, которые уже работают в базах 1С.</p>
+      <ul class="related-list reveal">
+        <li><a href="works-xl-commissioner-report.html"><strong>Загрузка XL отчёта комиссионера</strong><span>Отчёт маркетплейса из Excel в документ 1С</span></a></li>
+        <li><a href="works-auto-close-orders.html"><strong>Автоматическое закрытие заказов клиента</strong><span>Автозакрытие заказов без оснований</span></a></li>
+        <li><a href="works-stock-forecast.html"><strong>Коэффициент остатка + прогноз закупок</strong><span>Что заказывать и когда, с оценкой ИИ</span></a></li>
+      </ul>
     </div>
   </section>
 

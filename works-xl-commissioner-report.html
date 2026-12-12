@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Загрузка XL отчёта комиссионера (маркетплейсы) — обработка для 1С | qwerty-it.ru</title>
-<meta name="description" content="Внешняя обработка для 1С: читает отчёт комиссионера маркетплейса из Excel, сопоставляет артикулы с номенклатурой, заказы — по номеру маркетплейса, находит проведённые реализации с ценами, разбирает наборы на комплектующие, учитывает возвраты и создаёт документ «Отчет комиссионера».">
+<title>Загрузка XL отчёта комиссионера в 1С — обработка | qwerty-it.ru</title>
+<meta name="description" content="Внешняя обработка для 1С читает отчёт комиссионера маркетплейса из Excel, сопоставляет артикулы, разбирает наборы, учитывает возвраты и создаёт документ.">
 <meta name="keywords" content="отчет комиссионера 1С загрузка из Excel, маркетплейс Ozon отчет, загрузка отчета комиссионера, сопоставление артикулов 1С, реализация на комиссию, наборы комплектующие, УТ 11.4 обработка, КА 2, дополнительная обработка БСП">
 <meta name="author" content="Владимир">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://qwerty-it.ru/works-xl-commissioner-report.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Загрузка XL отчёта комиссионера — обработка для 1С">
+<meta property="og:title" content="Загрузка XL отчёта комиссионера в 1С — обработка">
 <meta property="og:description" content="Excel маркетплейса → итоговая таблица → документ «Отчет комиссионера»: сопоставление по артикулу, реализация по номеру заказа, наборы на комплектующие, возвраты и подсветка расхождений цен.">
 <meta property="og:url" content="https://qwerty-it.ru/works-xl-commissioner-report.html">
 <meta property="og:image" content="https://qwerty-it.ru/img/work-034-07-pipeline.png">
@@ -44,9 +44,24 @@
   "operatingSystem": "1С:Предприятие 8.3, 1С:Комплексная автоматизация 2 / 1С:Управление торговлей 11.4",
   "description": "Внешняя обработка загружает отчёт комиссионера маркетплейса из Excel, сопоставляет строки с номенклатурой, заказами клиентов и проведёнными реализациями, разбирает наборы на комплектующие, учитывает возвраты, подсвечивает расхождения цен и создаёт документ «Отчет комиссионера».",
   "url": "https://qwerty-it.ru/works-xl-commissioner-report.html",
+  "image": "https://qwerty-it.ru/img/work-034-07-pipeline.png",
+  "inLanguage": "ru-RU",
   "softwareVersion": "1.0",
   "author": {"@type": "Person", "name": "Владимир", "url": "https://qwerty-it.ru/"},
   "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "2500", "description": "Разработка и сопровождение — 2 500 ₽/час"}
+}
+</script>
+
+<!-- JSON-LD: хлебные крошки -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://qwerty-it.ru/"},
+    {"@type": "ListItem", "position": 2, "name": "Мои разработки", "item": "https://qwerty-it.ru/works.html"},
+    {"@type": "ListItem", "position": 3, "name": "Загрузка XL отчёта комиссионера", "item": "https://qwerty-it.ru/works-xl-commissioner-report.html"}
+  ]
 }
 </script>
 </head>
@@ -78,6 +93,13 @@
 
   <header class="team-hero">
     <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span aria-hidden="true">›</span>
+        <a href="works.html">Мои разработки</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Загрузка XL отчёта комиссионера</span>
+      </nav>
       <h1>Загрузка XL <span>отчёта комиссионера</span></h1>
       <p>Отчёт маркетплейса загружается из Excel, сопоставляется с номенклатурой, заказами и проведёнными реализациями в 1С — и превращается в документ «Отчет комиссионера». Три вкладки: исходные данные, загрузка, итоговая таблица.</p>
       <div class="tags" style="justify-content:center">
@@ -257,6 +279,18 @@
         <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="btn">Обсудить внедрение</a>
         <a href="works.html" class="btn btn-secondary">Все разработки</a>
       </div>
+    </div>
+  </section>
+
+  <section id="related">
+    <div class="container">
+      <h2>Другие разработки</h2>
+      <p class="section-sub">Похожие задачи — обработки, которые уже работают в базах 1С.</p>
+      <ul class="related-list reveal">
+        <li><a href="works-debt-report.html"><strong>Задолженность клиентов с рассылкой менеджерам</strong><span>Отчёт из регистров расчётов и письма сотрудникам</span></a></li>
+        <li><a href="works-doc-workplace.html"><strong>Рабочее место «Обработка документов»</strong><span>Групповая отгрузка и печать комплектом</span></a></li>
+        <li><a href="works-stock-forecast.html"><strong>Коэффициент остатка + прогноз закупок</strong><span>Прогноз закупок с ИИ-комментариями</span></a></li>
+      </ul>
     </div>
   </section>
 

@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Автоматическое резервирование по поступлению — обработка для 1С | qwerty-it.ru</title>
-<meta name="description" content="Внешняя обработка для 1С: по приходному ордеру на товары находит заказы клиентов по тому же складу и автоматически резервирует товар — типовым действием «Резервировать», с записью и проведением заказов. Запуск при поступлении или вручную из формы.">
+<title>Резервирование по поступлению в 1С — обработка | qwerty-it.ru</title>
+<meta name="description" content="Внешняя обработка для 1С: по приходному ордеру находит подходящие заказы и резервирует товар типовым действием «Резервировать» — при поступлении или вручную.">
 <meta name="keywords" content="автоматическое резервирование 1С, резервирование по поступлению, резерв в заказах клиентов, приходный ордер на товары, вариант обеспечения, УТ 11.4 обработка, КА 2, дополнительная обработка БСП">
 <meta name="author" content="Владимир">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://qwerty-it.ru/works-auto-reserve.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Автоматическое резервирование по поступлению — обработка для 1С">
+<meta property="og:title" content="Резервирование по поступлению в 1С — обработка">
 <meta property="og:description" content="Товар пришёл — резерв встал в заказы: отбор по складу и номенклатуре прихода, приоритет по оплате и дате отгрузки, типовое действие «Резервировать», журнал по каждому заказу.">
 <meta property="og:url" content="https://qwerty-it.ru/works-auto-reserve.html">
 <meta property="og:image" content="https://qwerty-it.ru/img/work-078-pipeline.png">
@@ -44,9 +44,24 @@
   "operatingSystem": "1С:Предприятие 8.3, 1С:Комплексная автоматизация 2 / 1С:Управление торговлей 11.4",
   "description": "Внешняя обработка по приходному ордеру на товары находит заказы клиентов по тому же складу и номенклатуре, сортирует их по проценту оплаты и дате отгрузки и резервирует товар типовым действием обеспечения «Резервировать», записывая и проводя заказы.",
   "url": "https://qwerty-it.ru/works-auto-reserve.html",
+  "image": "https://qwerty-it.ru/img/work-078-pipeline.png",
+  "inLanguage": "ru-RU",
   "softwareVersion": "1.1",
   "author": {"@type": "Person", "name": "Владимир", "url": "https://qwerty-it.ru/"},
   "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "2500", "description": "Разработка и сопровождение — 2 500 ₽/час"}
+}
+</script>
+
+<!-- JSON-LD: хлебные крошки -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://qwerty-it.ru/"},
+    {"@type": "ListItem", "position": 2, "name": "Мои разработки", "item": "https://qwerty-it.ru/works.html"},
+    {"@type": "ListItem", "position": 3, "name": "Автоматическое резервирование по поступлению", "item": "https://qwerty-it.ru/works-auto-reserve.html"}
+  ]
 }
 </script>
 </head>
@@ -78,6 +93,13 @@
 
   <header class="team-hero">
     <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span aria-hidden="true">›</span>
+        <a href="works.html">Мои разработки</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Автоматическое резервирование по поступлению</span>
+      </nav>
       <h1>Автоматическое резервирование <span>по поступлению</span></h1>
       <p>Товар пришёл на склад — резерв сразу встал в заказы клиентов. Обработка берёт приходный ордер, находит заказы по тому же складу и номенклатуре и резервирует их типовым действием «Резервировать» — с записью и проведением. Запуск при поступлении или вручную из формы.</p>
       <div class="tags" style="justify-content:center">
@@ -242,6 +264,18 @@
         <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="btn">Обсудить внедрение</a>
         <a href="works.html" class="btn btn-secondary">Все разработки</a>
       </div>
+    </div>
+  </section>
+
+  <section id="related">
+    <div class="container">
+      <h2>Другие разработки</h2>
+      <p class="section-sub">Похожие задачи — обработки, которые уже работают в базах 1С.</p>
+      <ul class="related-list reveal">
+        <li><a href="works-auto-place-orders.html"><strong>Автоматическое размещение заказов клиента</strong><span>Обеспечение заказов заполняется пачкой</span></a></li>
+        <li><a href="works-auto-close-orders.html"><strong>Автоматическое закрытие заказов клиента</strong><span>Чистка «висящих» заказов по правилам</span></a></li>
+        <li><a href="works-doc-workplace.html"><strong>Рабочее место «Обработка документов»</strong><span>Отгрузка документов пачкой по галочкам</span></a></li>
+      </ul>
     </div>
   </section>
 

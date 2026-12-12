@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Автоматическое закрытие заказов клиента — обработка для 1С:УТ 11.4 | qwerty-it.ru</title>
-<meta name="description" content="Внешняя обработка для 1С:Управление торговлей 11.4: находит заказы клиентов, по которым не создано ни одного документа-основания, и закрывает их со статусом «Закрыт» — по расписанию или вручную, с причиной отмены и логом по каждому решению.">
+<title>Закрытие заказов клиента в 1С — обработка | qwerty-it.ru</title>
+<meta name="description" content="Внешняя обработка для 1С:УТ 11.4 находит заказы без документов-оснований и закрывает их со статусом «Закрыт» — по расписанию или вручную, с логом решений.">
 <meta name="keywords" content="автоматическое закрытие заказов клиента 1С, закрыть заказы клиентов пачкой, УТ 11.4 обработка, дополнительная обработка БСП, регламентное задание 1С, причина отмены заказа, неотработанные строки заказа">
 <meta name="author" content="Владимир">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://qwerty-it.ru/works-auto-close-orders.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Автоматическое закрытие заказов клиента — обработка для 1С:УТ 11.4">
+<meta property="og:title" content="Закрытие заказов клиента в 1С — обработка">
 <meta property="og:description" content="Закрывает только те заказы, где нет ни одной реализации, оплаты или заявки: окно дат, 11 видов документов-оснований, региональные правила и лог решений. Работает по расписанию или вручную.">
 <meta property="og:url" content="https://qwerty-it.ru/works-auto-close-orders.html">
 <meta property="og:image" content="https://qwerty-it.ru/img/work-011-1-pipeline.png">
@@ -44,9 +44,24 @@
   "operatingSystem": "1С:Предприятие 8.3, 1С:Управление торговлей 11.4",
   "description": "Внешняя обработка находит заказы клиентов в заданном окне дат, по которым не создано ни одного документа-основания, и закрывает их со статусом «Закрыт»: проставляет причину отмены, отменяет неотработанные строки и пишет лог по каждому заказу.",
   "url": "https://qwerty-it.ru/works-auto-close-orders.html",
+  "image": "https://qwerty-it.ru/img/work-011-1-pipeline.png",
+  "inLanguage": "ru-RU",
   "softwareVersion": "1.0",
   "author": {"@type": "Person", "name": "Владимир", "url": "https://qwerty-it.ru/"},
   "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "2500", "description": "Разработка и сопровождение — 2 500 ₽/час"}
+}
+</script>
+
+<!-- JSON-LD: хлебные крошки -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://qwerty-it.ru/"},
+    {"@type": "ListItem", "position": 2, "name": "Мои разработки", "item": "https://qwerty-it.ru/works.html"},
+    {"@type": "ListItem", "position": 3, "name": "Автоматическое закрытие заказов клиента", "item": "https://qwerty-it.ru/works-auto-close-orders.html"}
+  ]
 }
 </script>
 </head>
@@ -78,6 +93,13 @@
 
   <header class="team-hero">
     <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span aria-hidden="true">›</span>
+        <a href="works.html">Мои разработки</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Автоматическое закрытие заказов клиента</span>
+      </nav>
       <h1>Автоматическое закрытие <span>заказов клиента</span></h1>
       <p>Обработка находит заказы, по которым так и не создали ни одной реализации, оплаты или заявки, и закрывает их со статусом «Закрыт». По расписанию или вручную, с причиной отмены и логом по каждому решению.</p>
       <div class="tags" style="justify-content:center">
@@ -240,6 +262,18 @@
         <a href="https://t.me/vladimir_zinakov" target="_blank" rel="noopener" class="btn">Обсудить внедрение</a>
         <a href="works.html" class="btn btn-secondary">Все разработки</a>
       </div>
+    </div>
+  </section>
+
+  <section id="related">
+    <div class="container">
+      <h2>Другие разработки</h2>
+      <p class="section-sub">Похожие задачи — обработки, которые уже работают в базах 1С.</p>
+      <ul class="related-list reveal">
+        <li><a href="works-auto-reserve.html"><strong>Автоматическое резервирование по поступлению</strong><span>Резерв в заказы сразу при поступлении товара</span></a></li>
+        <li><a href="works-doc-workplace.html"><strong>Рабочее место «Обработка документов»</strong><span>Реализации и счета-фактуры одной кнопкой</span></a></li>
+        <li><a href="works-debt-report.html"><strong>Задолженность клиентов с рассылкой менеджерам</strong><span>Отчёт из регистров расчётов и письма сотрудникам</span></a></li>
+      </ul>
     </div>
   </section>
 
