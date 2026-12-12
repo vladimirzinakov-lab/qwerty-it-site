@@ -1,7 +1,8 @@
 ﻿<#
-  Скриншот обработки «Отслеживание наличия товара у поставщиков» для сайта.
+  Скриншоты обработки «Отслеживание наличия товара у поставщиков» для сайта.
 
-    img/work-58-form.jpg — форма: кнопки «Заполнить», «Отправить почту», «Выполнить все операции» и таблица
+    img/work-58-form.jpg   — форма: кнопки «Заполнить», «Отправить почту», «Выполнить все операции» и таблица
+    img/work-58-letter.jpg — письмо в почте: тема, «Требуется» и поставщики с наличием и ценой
 
   Запуск (из корня проекта):
     powershell -NoProfile -ExecutionPolicy Bypass -File tools\prepare-shots-58.ps1
@@ -19,14 +20,17 @@ $imgDir = Join-Path $root 'img'
 if (-not (Test-Path -LiteralPath $imgDir)) { New-Item -ItemType Directory -Path $imgDir | Out-Null }
 
 $map = @(
-  @{ Src = '2026-12-11_21-01-19.png'; Dst = 'work-58-form.jpg'; Width = 1200 }
+  @{ Src = '2026-12-11_21-01-19.png';           Dst = 'work-58-form.jpg';   Width = 1200 },
+  # письмо лежит не в папке скриншотов формы, поэтому путь полный
+  @{ Src = 'E:\_Обмен\как выглядит письмо.png'; Dst = 'work-58-letter.jpg'; Width = 850 }
 )
 
 $jpegCodec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() |
   Where-Object { $_.MimeType -eq 'image/jpeg' }
 
 foreach ($item in $map) {
-  $src = Join-Path $SourceDir $item.Src
+  # Src бывает относительным (к SourceDir) или полным путём — так письмо можно брать из любой папки
+  $src = if ([System.IO.Path]::IsPathRooted($item.Src)) { $item.Src } else { Join-Path $SourceDir $item.Src }
   if (-not (Test-Path -LiteralPath $src)) {
     Write-Warning "нет файла: $src"
     continue

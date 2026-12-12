@@ -49,7 +49,8 @@ img/              аватары ролей (512x512), og-image.jpg (1200x630), 
                   work-053-01-report.png / work-053-01-pipeline.png — отчёт и схема работы обработки 053-01,
                   work-034-07-source.png / work-034-07-load.png / work-034-07-final.jpg /
                   work-034-07-pipeline.png — вкладки и схема работы обработки 034-07,
-                  work-58-form.jpg / work-58-pipeline.png — форма и схема работы обработки 58 «Ловушка»
+                  work-58-form.jpg / work-58-letter.jpg / work-58-pipeline.png — форма, письмо
+                  и схема работы обработки 58 «Ловушка»
 files/            файлы для скачивания: stock-forecast-example.xlsx (обезличенный пример отчёта),
                   stock-forecast-guide.xlsx (инструкция, 10 листов)
 tools/make-images.ps1  генератор og-image.jpg и favicon.png
